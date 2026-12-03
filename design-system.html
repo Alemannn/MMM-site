@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>МММ Design System — библиотека компонентов и документация</title>
 <meta name="description" content="Дизайн-система МММ: аудит, 66 токенов, 20 компонентов, документация, Playground, экспорт токенов, проверка контраста.">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<script>(function(){try{var t=localStorage.getItem('mmm-ds-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<script>(function(){try{var t=localStorage.getItem('mmm-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+
 <style>
 /* ============ APP SHELL (токены и компоненты инжектируются из JSON/реестра) ============ */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -332,7 +335,7 @@ html{scroll-behavior:auto}
 
 <aside class="sidebar" id="sidebar" aria-label="Навигация по дизайн-системе">
   <a class="brand" href="#/overview">
-    <span class="brand-mark"><img src="logo.svg" alt="" onerror="this.remove()">М</span>
+    <span class="brand-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span>
     <span><b>МММ</b><span>Design System · v1.0</span></span>
   </a>
   <nav class="side-nav" id="sideNav"></nav>
@@ -367,7 +370,7 @@ html{scroll-behavior:auto}
     <form id="loginDemoForm">
       <label class="ds-field"><span class="ds-label">Логин</span><input class="ds-input" type="text" name="username" autocomplete="username" required></label>
       <label class="ds-field" style="margin-top:12px"><span class="ds-label">Пароль</span><input class="ds-input" type="password" name="password" autocomplete="current-password" required></label>
-      <button type="submit" class="ds-btn ds-btn--primary ds-btn--md ds-btn--full" style="margin-top:18px"><span>Войти</span></button>
+      <button type="submit" class="ds-btn ds-btn--solid ds-btn--md ds-btn--full" style="margin-top:18px"><span>Войти</span></button>
       <p class="ds-modal-status" id="loginStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -961,7 +964,7 @@ css:`.ds-search{display:flex;width:100%;max-width:520px}
 .ds-mini-list li:last-child{border-bottom:0}`
 };
 
-const PROJECTS={construction:{t:'Завод «ТехноПром»',type:'Промышленность • Строительство',c:'Модульные пролёты 24 м, кран-балки, энергоэффективный контур.',tep:['120 000 м²','2024–2026','Генподряд'],s:0,img:'technoprom-1600.webp',alt:'Производственный корпус завода «ТехноПром»'},delivered:{t:'Логистический хаб «Север»',type:'Логистика • Сдан',c:'Кросс-докинг, температурные зоны, автоматизированное хранение.',tep:['85 000 м²','2022–2024','EPC-контракт'],s:1,img:'logichub-1600.jpg',alt:'Логистический хаб «Север»'},design:{t:'ТЦ «Галерея»',type:'Ритейл • Проектирование',c:'Многофункциональный ТЦ с подземным паркингом и фуд-кортом.',tep:['64 000 м²','2025–2027','Техзаказчик'],s:2,img:'gallery-1600.jfif',alt:'Торговый центр «Галерея»'}};
+const PROJECTS={construction:{t:'Завод «ТехноПром»',type:'Промышленность • Строительство',c:'Модульные пролёты 24 м, кран-балки, энергоэффективный контур.',tep:['120 000 м²','2024–2026','Генподряд'],s:0,img:'images/projects/technoprom-1600.webp',alt:'Производственный корпус завода «ТехноПром»'},delivered:{t:'Логистический хаб «Север»',type:'Логистика • Сдан',c:'Кросс-докинг, температурные зоны, автоматизированное хранение.',tep:['85 000 м²','2022–2024','EPC-контракт'],s:1,img:'images/projects/logichub-1600.jpg',alt:'Логистический хаб «Север»'},design:{t:'ТЦ «Галерея»',type:'Ритейл • Проектирование',c:'Многофункциональный ТЦ с подземным паркингом и фуд-кортом.',tep:['64 000 м²','2025–2027','Техзаказчик'],s:2,img:'images/projects/gallery-1600.jfif',alt:'Торговый центр «Галерея»'}};
 R['card-project']={
 render(p){ const d=PROJECTS[p.variant||'construction'];
 return `<article class="ds-pcard${p.state==='hover'?' is-hover':''}">
@@ -1009,7 +1012,7 @@ R.tender={
     <h3>${d[1]}</h3>
     <p>${d[2]}</p>
   </div>
-  <button type="button" class="ds-btn ds-btn--primary ds-btn--sm" aria-label="Подать заявку по тендеру ${d[0]}"${p.demo?' data-demo="btn-loading"':''}><span>Подать заявку</span></button>
+  <button type="button" class="ds-btn ds-btn--solid ds-btn--sm" aria-label="Подать заявку по тендеру ${d[0]}"${p.demo?' data-demo="btn-loading"':''}><span>Подать заявку</span></button>
 </div>`; },
  css:`.ds-tender{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:22px;border:1px solid var(--color-line);border-radius:var(--radius-local,var(--radius-xs));background:var(--color-bg-raised);transition:border-color var(--duration-base) var(--ease-brand)}
 .ds-tender:hover,.ds-tender.is-hover{border-color:var(--color-line-strong)}
@@ -1097,7 +1100,7 @@ render(p){ const sc=p.variant==='scrolled'||p.state==='scrolled';
 const mob=p.state==='mobile';
 return `<div class="ds-header${sc?' is-scrolled':''}${mob?' is-compact':''}"${p.demo?' id="headerDemo"':''}>
 <div class="ds-header-bar">
-<a class="ds-logo" href="#/component/header"><span class="ds-logo-mark"><img src="logo.svg" alt="" onerror="this.remove()">М</span>МММ</a>
+<a class="ds-logo" href="#/component/header"><span class="ds-logo-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span>МММ</a>
 <nav class="ds-header-nav${mob?' open':''}" aria-label="Демо навигации">
 <a href="#/component/header" aria-current="page">О компании</a>
 <a href="#/component/header">Услуги</a>
@@ -1143,7 +1146,7 @@ css:`.ds-header{background:var(--color-bg-base);border-bottom:1px solid var(--co
 
 R.footer={
 render(){ return `<footer class="ds-footer">
-<div class="ds-footer-brand"><span class="ds-footer-mark"><img src="logo.svg" alt="" onerror="this.remove()">М</span><span class="ds-footer-logo">МММ</span></div>
+<div class="ds-footer-brand"><span class="ds-footer-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span><span class="ds-footer-logo">МММ</span></div>
 <div class="ds-footer-links">
 <a href="#/component/footer">Инвесторам</a><a href="#/component/footer">Партнёрам / Тендеры</a><a href="#/component/footer">Документы</a><a href="#/component/footer">FAQ</a><a href="tel:+74950000000">+7 (495) 000-00-00</a>
 </div>
@@ -1162,7 +1165,7 @@ css:`.ds-footer{background:var(--color-bg-deep);border-top:1px solid var(--color
 };
 
 R.modal={
- render(p){ return `<div style="text-align:center"><button type="button" class="ds-btn ds-btn--primary ds-btn--md" data-action="modal-open"><span>Открыть модальное окно</span></button><p class="ds-field-msg" style="margin-top:12px">Focus-trap · Esc · клик по подложке · возврат фокуса</p></div>`; },
+ render(p){ return `<div style="text-align:center"><button type="button" class="ds-btn ds-btn--solid ds-btn--md" data-action="modal-open"><span>Открыть модальное окно</span></button><p class="ds-field-msg" style="margin-top:12px">Focus-trap · Esc · клик по подложке · возврат фокуса</p></div>`; },
  css:`.ds-modal{display:none;position:fixed;inset:0;z-index:2000;background:var(--color-scrim);align-items:center;justify-content:center;padding:20px}
 .ds-modal.show{display:flex;animation:dsFade var(--duration-fast) var(--ease-brand)}
 @keyframes dsFade{from{opacity:0}to{opacity:1}}
@@ -1186,7 +1189,7 @@ render(p){ const st=p.state||'default';
 const head=`<div class="ds-st-head">
 <h3 class="ds-st-title">Smart Tasks</h3>
 <div class="ds-st-tools">
-<button type="button" class="ds-st-icon" aria-label="Голосовой ввод задачи"${p.demo?' data-demo="st-mic"':''}><img src="microphone_icon.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button type="button" class="ds-st-icon" aria-label="Голосовой ввод задачи"${p.demo?' data-demo="st-mic"':''}><img src="images/Smart%20Tasks%20Widget/microphone_icon.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 <button type="button" class="ds-btn ds-btn--solid ds-btn--sm"${p.demo?' data-demo="st-create"':''}><span>Создать</span></button>
 </div></div>`;
 if(st==='loading') return `<section class="ds-st" aria-busy="true">${head}<p class="ds-st-sub">Загружаем повторяющиеся задачи</p><div class="ds-st-list">${R.skeleton.render({variant:'task'})}${R.skeleton.render({variant:'task'})}${R.skeleton.render({variant:'task'})}</div></section>`;
@@ -1197,7 +1200,7 @@ if(st==='error') return `<section class="ds-st">${head}<div class="ds-st-state" 
 <div class="ds-st-actions"><button type="button" class="ds-btn ds-btn--solid ds-btn--sm"${p.demo?' data-demo="st-retry"':''}><span>Повторить запрос</span></button><button type="button" class="ds-btn ds-btn--link ds-btn--sm"${p.demo?' data-demo="st-settings"':''}><span>Настройки</span></button></div>
 </div></section>`;
 if(st==='empty') return `<section class="ds-st">${head}<div class="ds-st-state">
-<span class="ds-st-ic ds-st-ic--empty"><img src="status_icon_empty.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+<span class="ds-st-ic ds-st-ic--empty"><img src="images/Smart%20Tasks%20Widget/status_icon_empty.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
 <h4>Пока нет повторяющихся задач</h4>
 <p>Создайте первую задачу с повторением — и важные дела не останутся без внимания.</p>
 <div class="ds-st-actions"><button type="button" class="ds-btn ds-btn--solid ds-btn--sm"${p.demo?' data-demo="st-create"':''}><span>Создать задачу</span></button></div>
@@ -1225,7 +1228,6 @@ css:`.ds-st{width:100%;max-width:420px;background:var(--color-bg-raised);border:
 };
 
 /* ================= ИНЖЕКЦИЯ CSS ================= */
-injectStyle('ds-token-css',tokenCSS());
 injectStyle('ds-comp-css',Object.values(R).map(r=>r.css).join('\n'));
 
 /* ================= САЙДБАР ================= */
@@ -1243,7 +1245,7 @@ function setActiveNav(hash){ $$('.nav-link').forEach(a=>{ if(a.dataset.route===h
 function syncThemeBtn(){ const b=$('#themeBtn'); const dark=THEME()==='dark'; b.innerHTML=dark?ICONS.sun:ICONS.moon; b.title=dark?'Включить светлую тему':'Включить тёмную тему'; b.setAttribute('aria-label',b.title); }
 function setTheme(t){
  document.documentElement.dataset.theme=t;
- try{localStorage.setItem('mmm-ds-theme',t);}catch(e){}
+ try{localStorage.setItem('mmm-theme',t);}catch(e){}
  syncThemeBtn();
  const sel=$('[data-pg="theme"]'); if(sel) sel.value=t;
  const v=parseHash().view;
@@ -1309,7 +1311,7 @@ function pageOverview(){
   <h1 class="hero-t">Единый язык интерфейса <span>МММ</span></h1>
   <p class="lead">Аудит сайта, ${total} семантических токенов, ${CFG.components.length} компонентов с вариантами и состояниями, живая документация, Playground, экспорт и проверка контраста.</p>
   <div class="hero-actions">
-    <a class="ds-btn ds-btn--primary ds-btn--md" href="#/component/button"><span>Открыть библиотеку</span>${ICONS.arrow}</a>
+    <a class="ds-btn ds-btn--solid ds-btn--md" href="#/component/button"><span>Открыть библиотеку</span>${ICONS.arrow}</a>
     <a class="ds-btn ds-btn--ghost ds-btn--md" href="#/playground"><span>Playground</span></a>
   </div>
   <div class="kpi-row">
@@ -1339,7 +1341,7 @@ function pageOverview(){
  <div class="sec-h reveal"><span class="sec-num">04</span><h2>Объекты компании</h2></div>
 <p class="sec-sub reveal">Реальные ассеты проекта (1600px). Те же файлы используют карточки проектов; при отсутствии файла карточка откатывается к SVG-чертежу.</p>
 <div class="obj-grid reveal">
-${[['technoprom-1600.webp','Завод «ТехноПром»'],['logichub-1600.jpg','Хаб «Север»'],['gallery-1600.jfif','ТЦ «Галерея»'],['mmmPlaza-1600.jpg','БЦ «MMM Plaza»'],['park-1600.jpg','Парк «Восток»'],['complex-1600.jpg','ПК «Металл»']].map(([src,n])=>`<figure class="obj-card"><img src="${src}" alt="${n}" loading="lazy" onerror="this.closest('.obj-card').style.display='none'"><figcaption>${n}</figcaption></figure>`).join('')}
+${[['images/projects/technoprom-1600.webp','Завод «ТехноПром»'],['images/projects/logichub-1600.jpg','Хаб «Север»'],['images/projects/gallery-1600.jfif','ТЦ «Галерея»'],['images/projects/mmmPlaza-1600.jpg','БЦ «MMM Plaza»'],['images/projects/park-1600.jpg','Парк «Восток»'],['images/projects/complex-1600.jpg','ПК «Металл»']].map(([src,n])=>`<figure class="obj-card"><img src="${src}" alt="${n}" loading="lazy" onerror="this.closest('.obj-card').style.display='none'"><figcaption>${n}</figcaption></figure>`).join('')}
 </div>
  <div class="note reveal"><b>Принципы.</b> Значения — только через токены. У каждого интерактивного компонента 4–5 состояний. Контраст текста ≥ 4.5:1 и тач-зоны ≥ 44px проверяются живым чекером, а не на глаз. Документация не расходится с кодом: превью, сниппеты и экспорт рендерятся из одного реестра.</div>`;
 }
@@ -1358,7 +1360,7 @@ function pageTokens(){
  <p class="eyebrow">Этап 2 · Единый источник правды</p>
  <h1 class="hero-t">Дизайн-<span>токены</span></h1>
  <p class="lead">${Object.values(T).flat().length} семантических переменных. Значения извлечены из indexV7 и faq, переименованы по смыслу и связаны с обеими темами. Клик по образцу копирует значение текущей темы.</p>
- <div class="hero-actions"><a class="ds-btn ds-btn--primary ds-btn--sm" href="#/export">${ICONS.dl}<span>Экспорт CSS / JSON / SCSS</span></a><a class="ds-btn ds-btn--ghost ds-btn--sm" href="#/contrast"><span>Проверить контраст</span></a></div>
+ <div class="hero-actions"><a class="ds-btn ds-btn--solid ds-btn--sm" href="#/export">${ICONS.dl}<span>Экспорт CSS / JSON / SCSS</span></a><a class="ds-btn ds-btn--ghost ds-btn--sm" href="#/contrast"><span>Проверить контраст</span></a></div>
  <div class="sec-h reveal"><span class="sec-num">C</span><h2>Цвет · ${T.color.length}</h2></div>
  <div class="sw-grid reveal">${swatches}</div>
  <div class="note reveal"><b>primary-ink</b> — текстовобезопасное золото: #C5A059 на тёмном (7.9:1) и #8A6D2F на светлом (4.7:1). Фирменный primary-500 при этом не меняется — он живёт в заливках, где текст-inverse даёт 7.9:1 в обеих темах.</div>
@@ -1391,7 +1393,7 @@ return `
 <div class="tbl-wrap reveal"><table class="tbl"><thead><tr><th>Компонент</th><th>Уровень</th><th>Варианты</th><th>Где найден</th></tr></thead><tbody>${rows}</tbody></table></div>
 <div class="sec-h reveal"><span class="sec-num">✓</span><h2>Что стандартизировано</h2></div>
 <div class="rule do reveal"><h4>Решения дизайн-системы</h4><ul>${A.fixes.map(f=>`<li>${ICONS.check}<span>${esc(f)}</span></li>`).join('')}</ul></div>
-<div class="hero-actions reveal"><a class="ds-btn ds-btn--primary ds-btn--md" href="#/tokens"><span>Дальше: токены</span>${ICONS.arrow}</a></div>`;
+<div class="hero-actions reveal"><a class="ds-btn ds-btn--solid ds-btn--md" href="#/tokens"><span>Дальше: токены</span>${ICONS.arrow}</a></div>`;
 }
 
 /* ================= СТРАНИЦА: КОМПОНЕНТ ================= */
@@ -1500,7 +1502,7 @@ function pgRailHTML(){
   <button class="ds-btn ds-btn--ghost ds-btn--sm" data-action="pg-reset">${ICONS.reset}<span>Сброс</span></button>
   <button class="ds-btn ds-btn--solid ds-btn--sm" data-action="pg-random">${ICONS.shuffle}<span>Random</span></button>
   <button class="ds-btn ds-btn--ghost ds-btn--sm" data-action="copy" data-copy="#pgCode">${ICONS.copy}<span>Код</span></button>
-  <button class="ds-btn ds-btn--primary ds-btn--sm" data-action="pg-download">${ICONS.dl}<span>.html</span></button>
+  <button class="ds-btn ds-btn--solid ds-btn--sm" data-action="pg-download">${ICONS.dl}<span>.html</span></button>
  </div>`;
  return h;
 }
