@@ -119,7 +119,7 @@ function renderFooter() {
   $('#siteFooter').innerHTML =
     '<div class="ds-footer-brand"><span class="ds-footer-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span><span class="ds-footer-logo">МММ</span></div>' +
     '<div class="ds-footer-links">' +
-    '<a href="' + pre + '#investors">Инвесторам</a><a href="' + pre + '#partners">Партнёрам / Тендеры</a><a href="' + pre + '#documents">Документы</a><a href="faq.html">FAQ</a>' +
+    '<a href="' + pre + '#investors">Инвесторам</a><a href="' + pre + '#partners">Партнёрам / Тендеры</a><a href="' + pre + '#documents">Документы</a><a href="faq.html">FAQ</a><a href="design-system.html">Design System</a>' +
     '<button type="button" data-action="open-login">Личный кабинет</button>' +
     '<a href="tel:+74950000000">+7 (495) 000-00-00</a></div>' +
     '<p class="ds-footer-c">© 2026 Строительная компания «Мы Можем Многое». Все права защищены.</p>';
@@ -423,11 +423,11 @@ function initFaq() {
 }
 
 /* ================= SMART TASKS ================= */
-const ST_KEY = 'mmm_smart_tasks_v2';
+const ST_KEY = 'mmm_smart_tasks_v3';
 const ST_SEED = [
-  { id: 't1', title: 'Подготовить еженедельный отчёт для команды', meta: 'Работа · Аналитика', freq: 'Каждую пятницу', next: new Date(2026, 10, 27, 10, 0).getTime(), missed: { label: '20 ноя · 10:00' } },
-  { id: 't2', title: 'Проверить почту', meta: 'Работа · Входящие', freq: 'Каждый день', next: new Date(2026, 10, 28, 9, 0).getTime(), missed: null },
-  { id: 't3', title: 'Оплатить сервисы', meta: 'Финансы', freq: 'Каждый месяц', next: new Date(2026, 11, 1, 12, 0).getTime(), missed: null }
+	{ id: 't1', title: 'Подготовить еженедельный отчёт для команды', meta: 'Работа · Аналитика', freq: 'Каждую пятницу', next: new Date(2026, 11, 4, 10, 0).getTime(), missed: { label: '27 ноя · 10:00' } },
+	{ id: 't2', title: 'Проверить почту', meta: 'Работа · Входящие', freq: 'Каждый день', next: new Date(2026, 11, 4, 9, 0).getTime(), missed: null },
+	{ id: 't3', title: 'Оплатить сервисы', meta: 'Финансы', freq: 'Каждый месяц', next: new Date(2027, 0, 1, 12, 0).getTime(), missed: null }
 ];
 const MONTHS = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 const pad = n => String(n).padStart(2, '0');
