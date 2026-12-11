@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Нет подключения — МММ</title>
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" id="metaTheme" content="#070D1E">
+<script>(function(){try{var t=localStorage.getItem('mmm-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="pwa.css">
+<link rel="stylesheet" href="chat.css">
+
+<style>
+.offline-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 60px;text-align:center}
+.offline-card{max-width:560px;width:100%;border:1px solid var(--color-line);background:var(--color-bg-raised);border-radius:var(--radius-xs);padding:40px 28px}
+.offline-ic{width:64px;height:64px;margin:0 auto 18px;display:grid;place-items:center;border-radius:var(--radius-xl);background:var(--color-primary-soft);color:var(--color-primary-ink)}
+.offline-card h1{font:var(--font-weight-bold) clamp(26px,4vw,36px)/1.15 var(--font-display);color:var(--color-primary-ink);margin-bottom:12px}
+.offline-card p{color:var(--color-text-secondary);font-size:var(--font-size-md);margin-bottom:8px}
+.offline-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.offline-links{margin-top:22px;padding-top:18px;border-top:1px solid var(--color-line-soft);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
+.offline-links a{color:var(--color-primary-ink);font-size:var(--font-size-sm);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+#offlineQueueInfo{margin-top:14px}
+</style>
+</head>
+<body data-page="offline">
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-grain"></div></div>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+<header id="siteHeader" class="site-header"></header>
+<main id="main">
+<section class="offline-hero">
+<div class="offline-card">
+<span class="offline-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5h.01"/><path d="m3 3 18 18"/></svg></span>
+<h1>Вы оффлайн</h1>
+<p>Похоже, пропало подключение к интернету. Основные разделы сайта сохранены на устройстве и доступны без сети.</p>
+<p>Заявки, отправленные оффлайн, попадут в очередь и уйдут автоматически при восстановлении соединения.</p>
+<p>Ассистент «Прораб» работает оффлайн: отвечает из локальной базы знаний, заявки сохраняет в общую очередь PWA.</p>
+
+<span class="ds-badge ds-badge--warning ds-badge--sm" id="offlineQueueInfo" hidden></span>
+<div class="offline-actions">
+<button type="button" class="ds-btn ds-btn--solid" id="retryBtn"><span>Повторить попытку</span></button>
+<a class="ds-btn ds-btn--ghost" href="indexV7.html"><span>Сохранённая главная</span></a>
+<button type="button" class="ds-btn ds-btn--ghost" onclick="window.MMMChat && window.MMMChat.open()"><span>Открыть ассистента</span></button>
+
+</div>
+<nav class="offline-links" aria-label="Доступные оффлайн разделы">
+<a href="indexV7.html#projects">Проекты</a>
+<a href="indexV7.html#partners">Тендеры</a>
+<a href="indexV7.html#contacts">Контакты</a>
+<a href="faq.html">FAQ</a>
+</nav>
+</div>
+</section>
+</main>
+<footer id="siteFooter" class="ds-footer"></footer>
+<script src="site.js"></script>
+<script src="pwa.js"></script>
+<script src="chat.js"></script>
+
+<script>
+(function () {
+'use strict';
+function backUrl() {
+  var u = 'indexV7.html';
+  try { u = sessionStorage.getItem('mmm-last-url') || u; } catch (e) {}
+  return u;
+}
+document.getElementById('retryBtn').addEventListener('click', function () {
+  if (navigator.onLine) location.href = backUrl();
+  else if (window.MMMUI) window.MMMUI.toast('Соединения всё ещё нет. Попробуйте позже.', 'error');
+});
+function showQueue() {
+  if (!window.MMMPWA) return;
+  window.MMMPWA.queueCount().then(function (n) {
+    var b = document.getElementById('offlineQueueInfo');
+    if (n > 0) { b.hidden = false; b.textContent = 'Заявок в очереди на отправку: ' + n; }
+    else b.hidden = true;
+  });
+}
+showQueue();
+window.addEventListener('online', function () {
+  if (window.MMMUI) window.MMMUI.toast('Соединение восстановлено. Возвращаемся…', 'success');
+  setTimeout(function () { location.href = backUrl(); }, 1200);
+});
+document.addEventListener('visibilitychange', function () { if (!document.hidden) showQueue(); });
+})();
+</script>
+</body>
+</html>

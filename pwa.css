@@ -1,0 +1,86 @@
+/* МММ PWA · mobile-first адаптация + UI оффлайна/установки.
+   Подключать ПОСЛЕ components.css. База = мобильные, далее min-width. */
+
+/* ---------- база (Mobile < 576px) ---------- */
+html{-webkit-text-size-adjust:100%}
+button,a,input,select,textarea,label{touch-action:manipulation}
+img{max-width:100%}
+.ds-btn{max-width:100%}
+/* поля ≥16px — иначе iOS Safari зумит страницу при фокусе */
+body[data-page] .ds-input,body[data-page] .ds-select,body[data-page] .ds-file{font-size:16px}
+/* min() защищает сетки от переполнения на 320px */
+body[data-page] .projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+body[data-page] .services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+body[data-page] .team-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+body[data-page] .adv-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+body[data-page] .cycle-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+body[data-page] .timeline{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+body[data-page] .contacts-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+body[data-page] .principles{grid-template-columns:1fr}
+body[data-page] .hero-kpi{grid-template-columns:repeat(2,1fr)}
+body[data-page] .cta-form{grid-template-columns:1fr}
+body[data-page] .split{grid-template-columns:1fr}
+/* компактная шапка */
+body[data-page] .nav-actions{gap:6px}
+body[data-page] .st-trigger .st-text{display:none}
+@media (max-width:359px){body[data-page] .ds-logo-word{display:none}}
+/* 9 пунктов меню не помещаются раньше 1280 — бургер до 1280 (контентная точка) */
+@media (max-width:1279px){
+body[data-page] .burger{display:inline-flex}
+body[data-page] .site-nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--color-bg-base);flex-direction:column;align-items:stretch;padding:16px 5%;border-bottom:1px solid var(--color-primary-500);gap:2px;box-shadow:var(--shadow-md)}
+body[data-page] .site-nav ul.show{display:flex;animation:menuIn .2s var(--ease-brand)}
+body[data-page] .site-nav ul a{min-height:44px;padding:0 10px;border-left:2px solid transparent;font-size:var(--font-size-base)}
+body[data-page] .site-nav ul a.is-current,body[data-page] .site-nav ul a[aria-current="page"]{border-left-color:var(--color-primary-500);background:var(--color-primary-soft)}
+body[data-page] .st-trigger{padding:8px 10px}
+}
+/* тач-зоны служебных кнопок ≥44px */
+.ds-toast-x{min-width:44px;min-height:44px;display:grid;place-items:center;margin:-8px -12px -8px 0}
+.ds-toast-act{min-height:44px}
+.file-chip button{width:44px;height:44px;margin:-6px -8px -6px 0}
+.ds-toast{min-width:min(260px,100%)}
+/* динамическая высота вьюпорта мобильных браузеров */
+@supports (height:100dvh){
+.st-panel{max-height:calc(100dvh - 24px)}
+.ds-modal-box{max-height:calc(100dvh - 24px)}
+}
+/* ---------- индикатор соединения ---------- */
+.conn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border:1px solid var(--color-line);border-radius:var(--radius-xs);font:var(--font-weight-semibold) 10px/1 var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--color-text-secondary);flex:none}
+.conn i{width:8px;height:8px;border-radius:var(--radius-full);background:var(--color-success);flex:none}
+.conn-text{display:none}
+.conn[data-state="offline"]{color:var(--color-warning);border-color:var(--color-warning)}
+.conn[data-state="offline"] i{background:var(--color-warning);animation:connPulse 1.6s var(--ease-brand) infinite}
+@keyframes connPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.45)}50%{box-shadow:0 0 0 6px rgba(232,163,61,0)}}
+/* ---------- оффлайн-баннер + очередь ---------- */
+.offline-bar{position:fixed;top:calc(69px + env(safe-area-inset-top,0px));left:0;right:0;z-index:990;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 16px;background:var(--color-bg-card);border-bottom:1px solid var(--color-warning);color:var(--color-text-secondary);font-size:var(--font-size-sm);text-align:center}
+.offline-bar svg{color:var(--color-warning);flex:none}
+.offline-queue{color:var(--color-warning);font-weight:var(--font-weight-bold);white-space:nowrap}
+body.is-offline section{scroll-margin-top:130px}
+body.is-offline .map-frame{display:none}
+.map-offline-note{display:none;max-width:1200px;margin:18px auto 0;padding:14px 16px;border:1px dashed var(--color-line);color:var(--color-text-secondary);font-size:var(--font-size-sm);text-align:center}
+body.is-offline .map-offline-note{display:block}
+/* ---------- safe-area (standalone, «чёлка») ---------- */
+.site-header{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.ds-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.toasts{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (display-mode:standalone){#installBtn{display:none}}
+/* ---------- Tablet ≥576px ---------- */
+@media (min-width:576px){
+.conn-text{display:inline}
+body[data-page] .nav-actions{gap:10px}
+body[data-page] .principles{grid-template-columns:repeat(2,1fr)}
+}
+/* ---------- Tablet landscape ≥768px ---------- */
+@media (min-width:768px){
+body[data-page] .cta-form{grid-template-columns:1fr 1fr}
+}
+/* ---------- Desktop ≥992px ---------- */
+@media (min-width:992px){
+body[data-page] .ds-input,body[data-page] .ds-select,body[data-page] .ds-file{font-size:var(--font-size-base)}
+body[data-page] .hero-kpi{grid-template-columns:repeat(4,1fr)}
+body[data-page] .principles{grid-template-columns:repeat(4,1fr)}
+body[data-page] .split{grid-template-columns:1.15fr .85fr}
+}
+/* ---------- Desktop large ---------- */
+@media (min-width:1280px){body[data-page] .st-trigger{padding:8px 14px}}
+@media (min-width:1400px){body[data-page] .st-trigger .st-text{display:inline}}
+@media (prefers-reduced-motion:reduce){.conn[data-state="offline"] i{animation:none}}

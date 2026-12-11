@@ -1,0 +1,33 @@
+{
+  "id": "mmm-stroy-pwa",
+  "name": "МММ — генподрядчик и девелопер",
+  "short_name": "МММ",
+  "description": "Генподряд, EPC-контракты и девелопмент коммерческой недвижимости. Проекты, тендеры, документы и B2B-заявки — онлайн и оффлайн.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./indexV7.html?pwa=1",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#070D1E",
+  "theme_color": "#070D1E",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Проекты", "short_name": "Проекты", "url": "./indexV7.html#projects",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Тендеры", "short_name": "Тендеры", "url": "./indexV7.html#partners",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Запросить КП", "short_name": "КП", "url": "./indexV7.html#cta",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ассистент МММ", "short_name": "Ассистент", "description": "Чат с ассистентом Прораб: проекты, тендеры, заявки",
+      "url": "./indexV7.html?chat=1",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

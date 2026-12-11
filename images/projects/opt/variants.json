@@ -1,0 +1,143 @@
+{
+  "sizes": "(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw",
+  "items": [
+    {
+      "slug": "complex",
+      "source": "complex-1600.jpg",
+      "alt": "Фото объекта complex — замените описание",
+      "html": "<img src=\"images/projects/opt/complex-800.webp\" srcset=\"images/projects/opt/complex-400.webp 400w, images/projects/opt/complex-800.webp 800w, images/projects/opt/complex-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта complex — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/complex-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/complex-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/complex-1600.webp",
+          "h": 1000
+        }
+      ]
+    },
+    {
+      "slug": "gallery",
+      "source": "gallery-1600.png",
+      "alt": "Фото объекта gallery — замените описание",
+      "html": "<img src=\"images/projects/opt/gallery-800.webp\" srcset=\"images/projects/opt/gallery-400.webp 400w, images/projects/opt/gallery-800.webp 800w, images/projects/opt/gallery-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта gallery — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/gallery-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/gallery-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/gallery-1600.webp",
+          "h": 1000
+        }
+      ]
+    },
+    {
+      "slug": "logichub",
+      "source": "logichub-1600.webp",
+      "alt": "Фото объекта logichub — замените описание",
+      "html": "<img src=\"images/projects/opt/logichub-800.webp\" srcset=\"images/projects/opt/logichub-400.webp 400w, images/projects/opt/logichub-800.webp 800w, images/projects/opt/logichub-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта logichub — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/logichub-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/logichub-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/logichub-1600.webp",
+          "h": 1000
+        }
+      ]
+    },
+    {
+      "slug": "mmmplaza",
+      "source": "mmmPlaza-1600.webp",
+      "alt": "Фото объекта mmmplaza — замените описание",
+      "html": "<img src=\"images/projects/opt/mmmplaza-800.webp\" srcset=\"images/projects/opt/mmmplaza-400.webp 400w, images/projects/opt/mmmplaza-800.webp 800w, images/projects/opt/mmmplaza-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта mmmplaza — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/mmmplaza-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/mmmplaza-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/mmmplaza-1600.webp",
+          "h": 1000
+        }
+      ]
+    },
+    {
+      "slug": "park",
+      "source": "park-1600.webp",
+      "alt": "Фото объекта park — замените описание",
+      "html": "<img src=\"images/projects/opt/park-800.webp\" srcset=\"images/projects/opt/park-400.webp 400w, images/projects/opt/park-800.webp 800w, images/projects/opt/park-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта park — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/park-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/park-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/park-1600.webp",
+          "h": 1000
+        }
+      ]
+    },
+    {
+      "slug": "technoprom",
+      "source": "technoprom-1600.webp",
+      "alt": "Фото объекта technoprom — замените описание",
+      "html": "<img src=\"images/projects/opt/technoprom-800.webp\" srcset=\"images/projects/opt/technoprom-400.webp 400w, images/projects/opt/technoprom-800.webp 800w, images/projects/opt/technoprom-1600.webp 1600w\" sizes=\"(min-width:1400px) 430px, (min-width:700px) 45vw, 100vw\" alt=\"Фото объекта technoprom — замените описание\" width=\"800\" height=\"500\" loading=\"lazy\" decoding=\"async\">",
+      "variants": [
+        {
+          "w": 400,
+          "file": "images/projects/opt/technoprom-400.webp",
+          "h": 250
+        },
+        {
+          "w": 800,
+          "file": "images/projects/opt/technoprom-800.webp",
+          "h": 500
+        },
+        {
+          "w": 1600,
+          "file": "images/projects/opt/technoprom-1600.webp",
+          "h": 1000
+        }
+      ]
+    }
+  ]
+}

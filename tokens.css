@@ -12,7 +12,7 @@
   --color-primary-soft:rgba(197,160,89,.12);
   --color-text-primary:#FFFFFF;
   --color-text-secondary:#8B95A5;
-  --color-text-muted:rgba(139,149,165,.55);
+  --color-text-muted:rgba(139,149,165,.88);
   --color-text-inverse:#070D1E;
   --color-line:rgba(197,160,89,.22);
   --color-line-strong:rgba(197,160,89,.65);
@@ -80,7 +80,7 @@
   --color-primary-soft:rgba(138,109,47,.12);
   --color-text-primary:#1A1A1A;
   --color-text-secondary:#5C6470;
-  --color-text-muted:rgba(60,66,76,.62);
+  --color-text-muted:rgba(60,66,76,.78);
   --color-line:rgba(138,109,47,.30);
   --color-line-strong:rgba(138,109,47,.65);
   --color-line-soft:rgba(26,26,26,.22);

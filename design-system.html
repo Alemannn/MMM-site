@@ -2,12 +2,21 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>МММ Design System — библиотека компонентов и документация</title>
-<meta name="description" content="Дизайн-система МММ: аудит, 68 токенов, 20 компонентов, документация, Playground, экспорт токенов, проверка контраста.">
+<meta name="description" content="Дизайн-система МММ: аудит, 68 токенов, 23 компонента, документация, Playground, экспорт токенов, проверка контраста. PWA-слой и Conversational UI: оффлайн, установка, очередь заявок, чат-ассистент.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-<script>(function(){try{var t=localStorage.getItem('mmm-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<!-- PWA: манифест, иконки, тема, safe-area -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" id="metaTheme" content="#070D1E">
+<meta name="application-name" content="МММ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="МММ">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('mmm-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,7 +51,7 @@ body[data-section="atom"]{--glow-2:rgba(197,160,89,.14)}
 .bg-grain{position:absolute;inset:0;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.15)}}
 /* --- сайдбар --- */
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:1001;background:var(--color-bg-raised);border-right:1px solid var(--color-line);display:flex;flex-direction:column;transition:transform .3s var(--ease-brand)}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:1001;background:var(--color-bg-raised);border-right:1px solid var(--color-line);display:flex;flex-direction:column;transition:transform .3s var(--ease-brand);padding-top:env(safe-area-inset-top,0px)}
 .brand{display:flex;align-items:center;gap:12px;padding:20px;border-bottom:1px solid var(--color-line)}
 .brand-mark{position:relative;overflow:hidden;width:40px;height:40px;flex:none;border:1px solid var(--color-primary-500);display:grid;place-items:center;color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-lg) var(--font-display)}
 .brand-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -60,20 +69,20 @@ body[data-section="atom"]{--glow-2:rgba(197,160,89,.14)}
 .nav-num{font:var(--font-weight-semibold) 10px var(--font-mono);color:var(--color-text-muted);min-width:18px}
 .nav-dot{width:6px;height:6px;border-radius:50%;flex:none;margin-left:auto}
 .dot-atom{background:var(--color-primary-500)}.dot-molecule{background:var(--color-info)}.dot-organism{background:var(--color-success)}.dot-page{background:var(--color-text-muted)}
-.side-foot{padding:14px 20px;border-top:1px solid var(--color-line);font-size:11px;color:var(--color-text-muted)}
+.side-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--color-line);font-size:11px;color:var(--color-text-muted)}
 .side-foot a{display:inline-flex;align-items:center;gap:6px;color:var(--color-primary-ink);margin-top:6px;font-size:var(--font-size-sm)}
 .side-foot a:hover{color:var(--color-primary-300)}
 .backdrop{position:fixed;inset:0;z-index:1000;background:var(--color-scrim);opacity:0;pointer-events:none;transition:opacity .25s}
 .backdrop.show{opacity:1;pointer-events:auto}
 /* --- топбар --- */
 .main{margin-left:280px;position:relative;z-index:1}
-.topbar{position:fixed;top:0;left:280px;right:0;height:64px;z-index:990;display:flex;align-items:center;gap:14px;padding:0 24px;background:color-mix(in srgb,var(--color-bg-base) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
+.topbar{position:fixed;top:0;left:280px;right:0;height:calc(64px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);z-index:990;display:flex;align-items:center;gap:14px;padding-left:24px;padding-right:24px;background:color-mix(in srgb,var(--color-bg-base) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.topbar{background:var(--color-bg-base)}}
 .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--color-line);color:var(--color-primary-ink);cursor:pointer;align-items:center;justify-content:center;flex:none}
 .crumb{font:var(--font-weight-semibold) 11px var(--font-mono);letter-spacing:1px;color:var(--color-text-muted);text-transform:uppercase;white-space:nowrap}
 .crumb b{color:var(--color-primary-ink)}
-.search{position:relative;flex:1;max-width:440px;margin-left:auto}
-.search input{width:100%;height:44px;padding:0 74px 0 40px;background:var(--color-bg-raised);border:1px solid var(--color-line);color:var(--color-text-primary);font-size:13px;border-radius:var(--radius-xs)}
+.search{position:relative;flex:1;min-width:0;max-width:440px;margin-left:auto}
+.search input{width:100%;min-width:0;height:44px;padding:0 74px 0 40px;background:var(--color-bg-raised);border:1px solid var(--color-line);color:var(--color-text-primary);font-size:13px;border-radius:var(--radius-xs)}
 .search input:focus{outline:none;border-color:var(--color-primary-500)}
 .search-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--color-text-muted);display:flex}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:var(--font-weight-semibold) 10px var(--font-mono);color:var(--color-text-muted);border:1px solid var(--color-line);padding:3px 6px;border-radius:var(--radius-sm)}
@@ -87,7 +96,7 @@ body[data-section="atom"]{--glow-2:rgba(197,160,89,.14)}
 .icon-btn{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--color-line);color:var(--color-primary-ink);cursor:pointer;transition:border-color .2s,background .2s}
 .icon-btn:hover{border-color:var(--color-primary-500);background:var(--color-primary-soft)}
 /* --- страница --- */
-.page{max-width:1180px;margin:0 auto;padding:96px 40px 90px;outline:none}
+.page{max-width:1180px;margin:0 auto;padding:calc(96px + env(safe-area-inset-top,0px)) 40px 90px;outline:none}
 .stagger>*{animation:pageIn .5s var(--ease-brand) both}
 .stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -97,13 +106,14 @@ body[data-section="atom"]{--glow-2:rgba(197,160,89,.14)}
 h1.hero-t{font:var(--font-weight-bold) clamp(34px,4.6vw,58px)/1.08 var(--font-display);letter-spacing:1px;margin-bottom:16px;text-wrap:balance}
 h1.hero-t span{color:var(--color-primary-ink)}
 .lead{color:var(--color-text-secondary);font-size:var(--font-size-md);max-width:760px;font-weight:var(--font-weight-light)}
-.sec-h{display:flex;align-items:baseline;gap:14px;margin:46px 0 18px;scroll-margin-top:84px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:46px 0 18px;scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
 .sec-num{font:var(--font-weight-bold) var(--font-size-sm) var(--font-mono);color:var(--color-primary-ink);letter-spacing:2px}
 .sec-h h2{font:var(--font-weight-bold) clamp(22px,2.4vw,30px)/1.2 var(--font-display);color:var(--color-text-primary)}
 .sec-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--color-line-strong),transparent)}
 .sec-sub{color:var(--color-text-secondary);font-size:var(--font-size-base);margin:-8px 0 18px;max-width:820px}
 .note{border:1px solid var(--color-line);border-left:3px solid var(--color-primary-500);background:var(--color-primary-soft);padding:14px 18px;font-size:13px;color:var(--color-text-secondary);margin:18px 0}
 .note b{color:var(--color-primary-ink)}
+.note a{color:var(--color-primary-ink);text-decoration:underline;text-underline-offset:3px}
 /* --- превью / галереи --- */
 .pv{position:relative;border:1px solid var(--color-line);background:var(--color-bg-raised);padding:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
 .pv--block{display:block;padding:0}
@@ -141,7 +151,7 @@ h1.hero-t span{color:var(--color-primary-ink)}
 .rule.do li svg{color:var(--color-success)}.rule.dont li svg{color:var(--color-danger)}
 /* --- документация компонента --- */
 .doc-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:36px;align-items:start}
-.doc-toc{position:sticky;top:88px;border:1px solid var(--color-line);background:var(--color-bg-raised);padding:16px}
+.doc-toc{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));border:1px solid var(--color-line);background:var(--color-bg-raised);padding:16px}
 .doc-toc h5{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--color-text-muted);margin-bottom:10px}
 .doc-toc a{display:block;padding:6px 8px;font-size:var(--font-size-sm);color:var(--color-text-secondary);border-left:2px solid transparent}
 .doc-toc a:hover{color:var(--color-primary-ink);border-left-color:var(--color-primary-500);background:var(--color-primary-soft)}
@@ -182,7 +192,7 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;background:var(--co
 .pg-obj{transform:scale(var(--s,1));max-width:100%;transition:transform .15s var(--ease-brand),margin .15s var(--ease-brand)}
 .pg-obj--fill{width:100%}
 .pg-obj--fill>.ds-st{margin-inline:auto}
-.rail{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--color-line);background:var(--color-bg-raised);padding:18px;max-height:calc(100vh - 110px);overflow-y:auto}
+.rail{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px;border:1px solid var(--color-line);background:var(--color-bg-raised);padding:18px;max-height:calc(100vh - 110px);overflow-y:auto}
 .rail-title{font:var(--font-weight-bold) 11px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--color-primary-ink);padding-bottom:10px;border-bottom:1px solid var(--color-line)}
 .rail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px;border-top:1px solid var(--color-line)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -269,6 +279,8 @@ select.ct-hex{text-transform:none}
 .toasts .ds-toast.out{animation:toastOut .2s var(--ease-brand) forwards}
 @keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateX(30px)}}
+.ds-toast-act{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 0;min-height:44px;color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-sm) var(--font-body);text-transform:uppercase;letter-spacing:1px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ds-toast-act:hover{color:var(--color-primary-300)}
 /* --- контейнеры превью --- */
 .gal-cell,.sb-stage,.pg-stage{container-type:inline-size}
 .gal-cell .ds-toast{width:100%;min-width:0;max-width:none}
@@ -295,10 +307,11 @@ select.ct-hex{text-transform:none}
 .sb{grid-template-columns:1fr}.sb-ctls{border-right:0;border-bottom:1px solid var(--color-line)}
 }
 @media (max-width:700px){
-.page{padding:84px 18px 70px}
+.page{padding:calc(84px + env(safe-area-inset-top,0px)) 18px 70px}
 .rules{grid-template-columns:1fr}
-.topbar{padding:0 14px;gap:10px}
+.topbar{padding-left:14px;padding-right:14px;gap:10px}
 .search kbd{display:none}
+.search input{padding-right:12px}
 .topbar .ds-btn span{display:none}
 .topbar .ds-btn{padding:10px 12px}
 .gal{grid-template-columns:1fr}
@@ -317,6 +330,7 @@ html{scroll-behavior:auto}
 .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="pwa.css">
 </head>
 <body data-section="overview">
 <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-grain"></div></div>
@@ -325,7 +339,7 @@ html{scroll-behavior:auto}
 <aside class="sidebar" id="sidebar" aria-label="Навигация по дизайн-системе">
 <a class="brand" href="#/overview">
 <span class="brand-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span>
-<span><b>МММ</b><span>Design System · v1.0</span></span>
+<span><b>МММ</b><span>Design System · v1.2 · PWA + CUI</span></span>
 </a>
 <nav class="side-nav" id="sideNav"></nav>
 <div class="side-foot"><span id="footStats">68 токенов · 20 компонентов</span> · 2 темы<br><a href="indexV7.html">← Вернуться на сайт</a></div>
@@ -343,9 +357,13 @@ html{scroll-behavior:auto}
 <div class="search-results" id="searchResults" role="listbox" aria-label="Результаты поиска"></div>
 </div>
 <a class="ds-btn ds-btn--ghost ds-btn--sm" href="#/export"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span>Экспорт</span></a>
+<span id="connStatus" class="conn" data-state="online" role="status" title="Статус соединения"><i aria-hidden="true"></i><span class="conn-text">Онлайн</span></span>
+<button id="installBtn" class="icon-btn" type="button" data-action="pwa-install" aria-label="Установить приложение" title="Установить приложение" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
 <button class="icon-btn" id="themeBtn" aria-label="Переключить тему" title="Light / Dark"></button>
 </header>
-<main class="page" id="page" tabindex="-1"></main>
+<main class="page" id="page" tabindex="-1">
+<noscript><div class="note"><b>Нужен JavaScript.</b> Дизайн-система — интерактивная документация: реестр компонентов, Playground, чекер контраста и экспорт рендерятся на клиенте. Включите JavaScript или вернитесь на <a href="indexV7.html">сайт МММ</a> — он работает и оффлайн.</div></noscript>
+</main>
 </div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="ds-modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
@@ -361,10 +379,9 @@ html{scroll-behavior:auto}
 </form>
 </div>
 </div>
-
 <script type="application/json" id="ds-config">
 {
-"meta": { "name": "МММ Design System", "version": "1.0.0", "generated": "2026-12-03", "source": "indexV7.html + faq.html" },
+"meta": { "name": "МММ Design System", "version": "1.2.0", "generated": "2026-12-11", "source": "indexV7.html + faq.html + pwa-слой + chat-ассистент" },
 "tokens": {
 "color": [
 { "v": "--color-bg-base", "val": "#070D1E", "light": "#FAFAF7", "name": "BG Base" },
@@ -378,7 +395,7 @@ html{scroll-behavior:auto}
 { "v": "--color-primary-soft", "val": "rgba(197,160,89,.12)", "light": "rgba(138,109,47,.12)", "name": "Gold Soft" },
 { "v": "--color-text-primary", "val": "#FFFFFF", "light": "#1A1A1A", "name": "Text Primary" },
 { "v": "--color-text-secondary", "val": "#8B95A5", "light": "#5C6470", "name": "Text Secondary" },
-{ "v": "--color-text-muted", "val": "rgba(139,149,165,.55)", "light": "rgba(60,66,76,.62)", "name": "Text Muted" },
+{ "v": "--color-text-muted", "val": "rgba(139,149,165,.88)", "light": "rgba(60,66,76,.78)", "name": "Text Muted" },
 { "v": "--color-text-inverse", "val": "#070D1E", "name": "Text on Gold" },
 { "v": "--color-line", "val": "rgba(197,160,89,.22)", "light": "rgba(138,109,47,.30)", "name": "Line Gold" },
 { "v": "--color-line-strong", "val": "rgba(197,160,89,.65)", "light": "rgba(138,109,47,.65)", "name": "Line Strong" },
@@ -469,7 +486,7 @@ html{scroll-behavior:auto}
 },
 "a11y": ["Контур gold / bg-base: 7.9:1 (AAA)", "Solid: текст-inverse на gold — 7.9:1 (AAA)", "Минимальная зона нажатия 44px во всех размерах", "Состояние loading объявляется через aria-busy"] },
 { "id": "input", "num": "02", "name": "Input", "ru": "Поле ввода", "level": "atom", "key": true,
-"desc": "Поле B2B-формы: компания, ИНН, телефон, корпоративный email. Поддерживает лейбл, обязательность, подсказку и ошибку. Живое демо повторяет валидацию сайта: публичные почтовые домены отклоняются, телефон маскируется.",
+"desc": "Поле B2B-формы: компания, ИНН, телефон, корпоративный email. Поддерживает лейбл, обязательность, подсказку и ошибку. Живое демо повторяет валидацию сайта: публичные почтовые домены отклоняются, телефон маскируется. На мобильных шрифт ≥16px (pwa.css) — iOS не зумит страницу при фокусе.",
 "variants": [ {"id":"text","label":"Text"}, {"id":"email","label":"Email"}, {"id":"tel","label":"Tel"}, {"id":"password","label":"Password"} ],
 "states": ["default","focus","error","disabled"],
 "flags": { "labelable": true },
@@ -565,7 +582,7 @@ html{scroll-behavior:auto}
 "rules": { "use": ["Фильтрация по мере ввода, кнопка только ускоряет фокус", "Кнопка-иконка сохраняет aria-label"], "avoid": ["Не отправляйте пустой запрос на сервер"] },
 "a11y": ["role=search, счётчик результатов в aria-live"] },
 { "id": "card-project", "num": "10", "name": "Project Card", "ru": "Карточка проекта", "level": "molecule", "key": true,
-"desc": "Ключевая карточка сайта: изображение 16/10, тип объекта, концепция и таблица ТЭП (площадь, срок, роль). Hover — подъём, золотая рамка и зум фото. Подложка — генеративный SVG-чертёж скайлайна.",
+"desc": "Ключевая карточка сайта: изображение 16/10, тип объекта, концепция и таблица ТЭП (площадь, срок, роль). Hover — подъём, золотая рамка и зум фото. Подложка — генеративный SVG-чертёж скайлайна. Фото кэшируются Service Worker (Cache First + прогрев), оффлайн недоступные заменяются фирменным SVG-чертежом.",
 "variants": [ {"id":"construction","label":"Строительство"}, {"id":"delivered","label":"Сдан"}, {"id":"design","label":"Проектирование"} ],
 "states": ["default","hover"], "flags": {},
 "props": [
@@ -574,7 +591,7 @@ html{scroll-behavior:auto}
 { "n": "tep", "t": "{area,term,role}", "d": "—", "desc": "Технико-экономические показатели" },
 { "n": "image", "t": "src", "d": "—", "desc": "Фото/чертёж, object-fit cover" }
 ],
-"rules": { "use": ["ТЭП обязателен: площадь, срок, роль компании", "Числа — tabular-nums, площадь с неразрывным пробелом", "loading=lazy на изображениях"], "avoid": ["Не обрезайте название объекта", "Не более 3 строк концепции"] },
+"rules": { "use": ["ТЭП обязателен: площадь, срок, роль компании", "Числа — tabular-nums, площадь с неразрывным пробелом", "loading=lazy на изображениях + width/height против CLS"], "avoid": ["Не обрезайте название объекта", "Не более 3 строк концепции"] },
 "a11y": ["alt описывает объект", "Hover-эффект не единственный способ узнать статус"] },
 { "id": "card-service", "num": "11", "name": "Service Card", "ru": "Карточка услуги", "level": "molecule",
 "desc": "Услуга полного цикла: генподряд, EPC, девелопмент, техзаказчик, PM/CM. Serif-заголовок золотом, описание вторичным текстом.",
@@ -584,7 +601,7 @@ html{scroll-behavior:auto}
 "rules": { "use": ["Единый подъём -6px на hover (унифицировано с project-card)", "Заголовок — Display, var(--font-size-xl) · 22px"], "avoid": ["Не добавляйте кнопки внутрь — карточка целиком ссылка"] },
 "a11y": ["Gold на bg-raised: 7.2:1"] },
 { "id": "tender", "num": "12", "name": "Tender Item", "ru": "Строка тендера", "level": "molecule",
-"desc": "Актуальная закупка: номер T-2026-XXX в золотом бейдже, предмет, объект и срок приёма. CTA «Подать заявку» передаёт id тендера в CRM-форму.",
+"desc": "Актуальная закупка: номер T-2026-XXX в золотом бейдже, предмет, объект и срок приёма. CTA «Подать заявку» передаёт id тендера в CRM-форму; оффлайн заявка уходит в очередь IndexedDB.",
 "variants": [ {"id":"t014","label":"T-2026-014"}, {"id":"t021","label":"T-2026-021"}, {"id":"t033","label":"T-2026-033"} ],
 "states": ["default","hover"], "flags": {},
 "props": [
@@ -614,7 +631,7 @@ html{scroll-behavior:auto}
 "rules": { "use": ["tabular-nums, пробелы в тысячах", "Данные должны совпадать с разделом «О компании»"], "avoid": ["Не более 4 показателей в ряд"] },
 "a11y": ["Gold на bg-base 7.9:1", "Count-up отключается при reduced-motion"] },
 { "id": "task", "num": "15", "name": "Task Card", "ru": "Карточка задачи", "level": "molecule",
-"desc": "Рекуррентная задача из виджета Smart Tasks: частота, следующее выполнение, маркер пропуска, действия «Выполнить» / «Пропустить». Переведён с хардкода на токены и обе темы.",
+"desc": "Рекуррентная задача из виджета Smart Tasks: частота, следующее выполнение, маркер пропуска, действия «Выполнить» / «Пропустить». Переведён с хардкода на токены и обе темы. Данные живут в localStorage и доступны оффлайн.",
 "variants": [ {"id":"default","label":"Обычная"}, {"id":"missed","label":"С пропуском"} ],
 "states": ["default","done"], "flags": {},
 "props": [
@@ -626,36 +643,39 @@ html{scroll-behavior:auto}
 "rules": { "use": ["«Пропустить» переносит дату по частоте (алгоритм advance с сайта)", "Пропуск — левая рамка danger-strong + текстовый маркер"], "avoid": ["Не удаляйте задачу без возможности undo"] },
 "a11y": ["Пропуск дублируется текстом «Есть пропуск»", "Кнопки действий ≥ 44px"] },
 { "id": "toast", "num": "16", "name": "Toast", "ru": "Уведомление", "level": "molecule",
-"desc": "Всплывающий статус результата. Заменяет inline form-status / modal-status сайта единым паттерном. Эта документация использует его же: скопируйте код — увидите уведомление.",
+"desc": "Всплывающий статус результата. Заменяет inline form-status / modal-status сайта единым паттерном. Поддерживает кнопку действия — PWA использует её для «Доступна новая версия → Обновить». Эта документация использует его же: скопируйте код — увидите уведомление.",
 "variants": [ {"id":"success","label":"Success"}, {"id":"error","label":"Error"}, {"id":"info","label":"Info"}, {"id":"gold","label":"Brand"} ],
-"states": ["default"], "flags": { "labelable": true }, "labels": ["Заявка отправлена","Скопировано в буфер","Не удалось отправить","Черновик сохранён"],
+"states": ["default"], "flags": { "labelable": true }, "labels": ["Заявка отправлена","Скопировано в буфер","Не удалось отправить","Черновик сохранён","Доступна новая версия приложения"],
 "props": [
 { "n": "message", "t": "string", "d": "—", "desc": "Текст уведомления" },
 { "n": "variant", "t": "'success'|'error'|'info'|'gold'", "d": "info", "desc": "Тон" },
-{ "n": "duration", "t": "number (ms)", "d": "3600", "desc": "Автоскрытие" }
+{ "n": "duration", "t": "number (ms)", "d": "3600", "desc": "Автоскрытие" },
+{ "n": "action", "t": "{label,fn}?", "d": "null", "desc": "Кнопка действия («Обновить» для новой версии PWA), продлевает жизнь до 8 с" }
 ],
-"rules": { "use": ["Error не автоскрывается раньше 6 сек и содержит следующий шаг", "Контейнер role=status aria-live=polite"], "avoid": ["Не более 4 одновременно", "Не перекрывайте основной CTA"] },
-"a11y": ["Иконка + цвет + текст", "Закрытие доступно с клавиатуры"] },
+"rules": { "use": ["Error не автоскрывается раньше 6 сек и содержит следующий шаг", "Контейнер role=status aria-live=polite", "Действие обновления PWA — только через явную кнопку, не автоперезагрузкой"], "avoid": ["Не более 4 одновременно", "Не перекрывайте основной CTA"] },
+"a11y": ["Иконка + цвет + текст", "Закрытие и кнопка действия — зоны ≥ 44px"] },
 { "id": "header", "num": "17", "name": "Header", "ru": "Шапка сайта", "level": "organism", "key": true,
-"desc": "Фиксированная шапка: логотип, 9 пунктов навигации uppercase, бургер на узком контейнере, тень при скролле. Единый компонент для всех страниц сайта.",
+"desc": "Фиксированная шапка: логотип, 9 пунктов навигации uppercase, бургер на узком контейнере, тень при скролле. PWA-слой добавляет индикатор соединения (role=status) и кнопку установки приложения. Единый компонент для всех страниц сайта.",
 "variants": [ {"id":"default","label":"Обычная"}, {"id":"scrolled","label":"Scrolled"} ],
-"states": ["default","scrolled","mobile"], "flags": {},
+"states": ["default","scrolled","mobile","offline"], "flags": {},
 "props": [
 { "n": "links", "t": "NavItem[]", "d": "9 пунктов", "desc": "Разделы сайта + FAQ" },
 { "n": "current", "t": "string", "d": "—", "desc": "Активный пункт (aria-current)" },
-{ "n": "scrolled", "t": "boolean", "d": "false", "desc": "scrollY > 10 → shadow-md" }
+{ "n": "scrolled", "t": "boolean", "d": "false", "desc": "scrollY > 10 → shadow-md" },
+{ "n": "connection", "t": "'online'|'offline'", "d": "online", "desc": "PWA-индикатор сети: точка + текст, янтарный пульс оффлайн" },
+{ "n": "installable", "t": "boolean", "d": "false", "desc": "Кнопка установки PWA (beforeinstallprompt / iOS-инструкция)" }
 ],
-"rules": { "use": ["Единый padding 12px 5% на всех страницах", "Логотип — один ассет logo.svg + fallback «М»", "Бургер: aria-expanded, закрытие по Esc"], "avoid": ["Не дублируйте разметку шапки — подключайте компонент", "Не прячьте CTA в бургер на десктопе"] },
-"a11y": ["Ссылки nav ≥ 44px по высоте зоны", "Skip-link «Перейти к содержимому» первым в DOM"] },
+"rules": { "use": ["Единый padding 12px 5% на всех страницах + safe-area-inset-top", "Логотип — один ассет logo.svg + fallback «М»", "Бургер: aria-expanded, закрытие по Esc", "Бургер включается до 1280px — 9 пунктов не помещаются раньше"], "avoid": ["Не дублируйте разметку шапки — подключайте компонент", "Не прячьте CTA в бургер на десктопе", "Не скрывайте индикатор оффлайна — пользователь должен понимать режим"] },
+"a11y": ["Ссылки nav ≥ 44px по высоте зоны", "Skip-link «Перейти к содержимому» первым в DOM", "Индикатор сети: role=status, цвет + текст, не только цвет"] },
 { "id": "footer", "num": "18", "name": "Footer", "ru": "Подвал", "level": "organism",
-"desc": "Логотип, быстрые ссылки (Инвесторам, Тендеры, Документы, FAQ, Design System), телефон и копирайт. Фон bg-deep, верхняя золотая линия.",
+"desc": "Логотип, быстрые ссылки (Инвесторам, Тендеры, Документы, FAQ, Design System), телефон и копирайт. Фон bg-deep, верхняя золотая линия, safe-area-inset-bottom в standalone-режиме.",
 "variants": [ {"id":"default","label":"Default"} ],
 "states": ["default"], "flags": {},
 "props": [ { "n": "links", "t": "NavItem[]", "d": "6", "desc": "Ссылки подвала, включая Design System" }, { "n": "copyright", "t": "string", "d": "© 2026 МММ", "desc": "Строка копирайта" } ],
 "rules": { "use": ["Телефон — кликабельный tel:", "Копирайт — text-muted, не ниже 12px"], "avoid": ["Не размещайте юридические документы только ссылками без названий"] },
 "a11y": ["Ссылки различимы по цвету и подчёркиванию на hover/focus"] },
 { "id": "modal", "num": "19", "name": "Modal", "ru": "Модальное окно", "level": "organism", "key": true,
-"desc": "Логин партнёра/инвестора. Focus-trap, Esc, клик по подложке, возврат фокуса — как в loginModal сайта. Кнопка открывает живое окно, состояние open показывает статичный макет.",
+"desc": "Логин партнёра/инвестора. Focus-trap, Esc, клик по подложке, возврат фокуса — как в loginModal сайта. Кнопка открывает живое окно, состояние open показывает статичный макет. Высота ограничена 100dvh — адресная строка мобильных браузеров не обрезает окно.",
 "variants": [ {"id":"login","label":"Логин"} ],
 "states": ["closed","open"], "flags": {},
 "props": [
@@ -666,7 +686,7 @@ html{scroll-behavior:auto}
 "rules": { "use": ["Возвращайте фокус на элемент-триггер", "Блокируйте скролл body (html.lock)", "z-index 2000 из шкалы токенов"], "avoid": ["Не открывайте модалку поверх модалки", "Не автофокус на деструктивное действие"] },
 "a11y": ["role=dialog aria-modal=true", "Tab цикличен внутри окна", "Крестик — зона 44px"] },
 { "id": "smart-tasks", "num": "20", "name": "Smart Tasks", "ru": "Виджет задач", "level": "organism", "key": true,
-"desc": "Панель рекуррентных задач с сайта: заголовок, голосовой ввод (microphone_icon.svg), кнопка «Создать», счётчик и список карточек Task. Документирует все четыре состояния: список, загрузка, ошибка и пустой список.",
+"desc": "Панель рекуррентных задач с сайта: заголовок, голосовой ввод (microphone_icon.svg), кнопка «Создать», счётчик и список карточек Task. Документирует все четыре состояния: список, загрузка, ошибка и пустой список. Голосовой ввод требует сети — оффлайн виджет предлагает создать задачу вручную.",
 "variants": [ {"id":"panel","label":"Панель"} ],
 "states": ["default","loading","error","empty"],
 "flags": {},
@@ -680,8 +700,26 @@ html{scroll-behavior:auto}
 "use": ["Loading — скелетоны геометрии карточек, не спиннер на весь блок","Error предлагает следующий шаг: «Повторить запрос» + «Настройки»","Empty объясняет ценность и ведёт к созданию первой задачи","Счётчик в подзаголовке синхронен со списком"],
 "avoid": ["Не показывайте Empty при ошибке сети — это разные состояния","Не прячьте «Создать» при пустом списке","Не блокируйте сайт оверлеем виджета без закрытия по Esc"]
 },
-"a11y": ["Контейнер aria-busy=true при loading","Ошибка: role=alert, иконка + текст","Mic и «Создать» ≥ 44px, aria-label у иконки","Пустое состояние — текст, не только иллюстрация"]
-}
+"a11y": ["Контейнер aria-busy=true при loading","Ошибка: role=alert, иконка + текст","Mic и «Создать» ≥ 44px, aria-label у иконки","Пустое состояние — текст, не только иллюстрация"] },
+{ "id": "chat-bubble", "num": "21", "name": "Chat Bubble", "ru": "Пузырь сообщения", "level": "molecule", "key": true,
+"desc": "Сообщение диалогового интерфейса: пользователь / бот / система, время, статус доставки, состояние ошибки.",
+"variants": [{"id":"bot","label":"Bot"},{"id":"user","label":"User"},{"id":"system","label":"System"}],
+"states": ["default","error","queued"], "flags": {"labelable": true}, "labels": ["Нашёл объектов: 1. Листайте карточки.","Покажи проекты по логистике","Заявка принята"],
+"props": [{"n":"role","t":"'user'|'bot'|'system'","d":"bot","desc":"Автор"},{"n":"text","t":"string","d":"—","desc":"Текст"},{"n":"status","t":"'ok'|'queued'|'error'","d":"ok","desc":"Доставка"}],
+"rules": {"use":["Кириллица и ё без подмен","Время ru-RU","Ошибка — рамка danger + повтор"],"avoid":["Не более 86% ширины ленты","Не скрывать статус очереди оффлайн"]},
+"a11y": ["Лента role=log aria-live=polite","Контраст text-primary ≥ 15:1"] },
+{ "id": "chat-quick-replies", "num": "22", "name": "Quick Replies", "ru": "Быстрые ответы", "level": "molecule",
+"desc": "Горизонтальная лента чипов над полем ввода; одиночный выбор, скрывается кнопкой «скрыть кнопки».",
+"variants": [{"id":"default","label":"Default"}], "states": ["default","selected","disabled"], "flags": {},
+"props": [{"n":"options","t":"(string|{label,action})[]","d":"[]","desc":"Текст или действие"}],
+"rules": {"use":["≤6 кнопок","Первая — главное действие"],"avoid":["Не дублировать ввод целиком"]},
+"a11y": ["role=group aria-label","Зоны ≥44px"] },
+{ "id": "chat-widget", "num": "23", "name": "Chat Widget", "ru": "Виджет ассистента", "level": "organism", "key": true,
+"desc": "Нижний правый виджет «Прораб»: FAB + панель (header, лента, карусели, ввод, голос), оффлайн-очередь, скрытие контрольных кнопок.",
+"variants": [{"id":"panel","label":"Панель"}], "states": ["default","closed","loading","empty","error","offline","syncing"], "flags": {},
+"props": [{"n":"unread","t":"number","d":"0","desc":"Непрочитанные"},{"n":"bare","t":"boolean","d":"false","desc":"Кнопки скрыты"}],
+"rules": {"use":["z-index ниже модалок","Esc закрывает, фокус на FAB","Оффлайн — локальный NLU + очередь"],"avoid":["Не перекрывать тосты","Не автофокус при проактивном сообщении"]},
+"a11y": ["role=dialog aria-label","Индикатор сети: цвет + текст","Голос — Web Speech ru-RU"] }
 ],
 "audit": {
 "rows": [
@@ -705,7 +743,10 @@ html{scroll-behavior:auto}
 ["Header", "organism", "2", "indexV7 / faq"],
 ["Footer", "organism", "1", "indexV7 / faq"],
 ["Modal", "organism", "2", "loginModal, smart-tasks-overlay"],
-["Smart Tasks", "organism", "4", "st-widget, st-skeleton, st-error, st-empty"]
+["Smart Tasks", "organism", "4", "st-widget, st-skeleton, st-error, st-empty"],
+["Chat Bubble", "molecule", "3", "chat.js: лента сообщений"],
+["Quick Replies", "molecule", "1", "chat.js: чипы над вводом"],
+["Chat Widget", "organism", "7", "chat.js + Backend: FAB, панель, состояния"]
 ],
 "fixes": [
 "68 семантических токенов вместо ~40 разрозненных значений; светлая тема виджета легализована как тема Light.",
@@ -714,12 +755,14 @@ html{scroll-behavior:auto}
 "Единый danger: strong #D92D20 для маркеров, soft #E07B7B для текста на тёмном.",
 "Все интерактивные элементы ≥ 44px; фокус-видимость восстановлена у select.",
 "Header/Footer/Modal — переиспользуемые организмы: один код на indexV7 и faq.",
-"Реестр R — единственный источник: превью, сниппеты, Playground и экспорт рендерятся из него."
+"Реестр R — единственный источник: превью, сниппеты, Playground и экспорт рендерятся из него.",
+"text-muted усилен: α .88 (Dark) / .78 (Light) → 4.6–5.4:1 и 4.7–6.5:1 на всех фонах, AA для мелкого текста (было 2.6:1 и 3.2:1 — FAIL).",
+"PWA-слой: манифест + maskable-иконки, Service Worker (Network First для HTML, Stale-While-Revalidate для статики, Cache First для фото), оффлайн-страница, индикатор сети, очередь заявок IndexedDB + Background Sync, обновление через тост «Обновить», системная тема prefers-color-scheme.",
+"Mobile-first слой pwa.css: сетки min(100%,…), поля 16px против iOS-зума, 100dvh-панели, safe-area, бургер до 1280px."
 ]
 }
 }
 </script>
-
 <script>
 'use strict';
 /* ================= УТИЛИТЫ ================= */
@@ -739,6 +782,7 @@ check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="curr
 x: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
 dl: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>',
+install: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
 shuffle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
 reset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
 info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>',
@@ -780,21 +824,40 @@ a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove
 setTimeout(() => URL.revokeObjectURL(u), 400);
 toast('Файл ' + name + ' сохранён', 'success');
 }
-function toast(msg, type) {
+function toast(msg, type, action) {
 type = type || 'info';
 const box = $('#toasts'); if (!box) return;
 while (box.children.length >= 4) box.firstChild.remove();
 const ic = { success: ICONS.ok, error: ICONS.alert, info: ICONS.info, gold: ICONS.info }[type] || ICONS.info;
 const el = document.createElement('div');
 el.className = 'ds-toast ds-toast--' + type;
-el.innerHTML = '<span class="ds-toast-ic">' + ic + '</span><div class="ds-toast-body">' + esc(msg) + '</div><button class="ds-toast-x" data-action="toast-close" aria-label="Закрыть">×</button><i class="ds-toast-bar"></i>';
+el.innerHTML = '<span class="ds-toast-ic">' + ic + '</span><div class="ds-toast-body">' + esc(msg) +
+(action ? '<br><button type="button" class="ds-toast-act" data-action="toast-action">' + esc(action.label) + '</button>' : '') +
+'</div><button class="ds-toast-x" data-action="toast-close" aria-label="Закрыть">×</button><i class="ds-toast-bar"></i>';
+if (action) el._action = action.fn;
 box.appendChild(el);
-const life = type === 'error' ? 6000 : 3600;
+const life = type === 'error' ? 6000 : (action ? 8000 : 3600);
 el.querySelector('.ds-toast-bar').style.animationDuration = life + 'ms';
 el._t = setTimeout(() => dismissToast(el), life);
 }
 function dismissToast(el) { if (!el || el._closing) return; el._closing = true; clearTimeout(el._t); el.classList.add('out'); setTimeout(() => el.remove(), 200); }
 function hexRgb(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); if (!/^[0-9a-f]{6}$/i.test(h)) return null; return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function parseCol(c) {
+c = String(c || '').trim();
+if (c.charAt(0) === '#') { const r = hexRgb(c); return r ? { r: r, a: 1 } : null; }
+const m = c.match(/rgba?\(([^)]+)\)/i);
+if (m) {
+const p = m[1].split(',').map(s => parseFloat(s));
+if (p.length >= 3 && !isNaN(p[0]) && !isNaN(p[1]) && !isNaN(p[2])) return { r: [p[0], p[1], p[2]], a: p.length > 3 ? Math.max(0, Math.min(1, p[3])) : 1 };
+}
+return null;
+}
+function flatten(fg, bg) {
+const f = parseCol(fg), b = parseCol(bg);
+if (!f) return '#000000';
+const mix = (b && f.a < 1) ? f.r.map((v, i) => f.a * v + (1 - f.a) * b.r[i]) : f.r;
+return '#' + mix.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
 function lum(hex) { const r = hexRgb(hex); if (!r) return 0; const f = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(r[0]) + .7152 * f(r[1]) + .0722 * f(r[2]); }
 function ratio(a, b) { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); }
 /* ================= ГЕНЕРАЦИЯ CSS ================= */
@@ -823,14 +886,13 @@ return '<svg viewBox="0 0 240 100" preserveAspectRatio="xMidYMax slice" style="d
 const stCls = p => { const c = []; if (p.state === 'hover') c.push('is-hover'); if (p.state === 'active') c.push('is-active'); if (p.state === 'loading') c.push('is-loading'); return c; };
 const stDis = p => (p.state === 'disabled' || p.disabled) ? ' disabled' : '';
 const R = {};
-
 R.button = {
 render(p) {
 const cls = ['ds-btn', 'ds-btn--' + (p.variant || 'primary'), 'ds-btn--' + (p.size || 'md')].concat(stCls(p));
 if (p.full) cls.push('ds-btn--full');
 return '<button type="button" class="' + cls.join(' ') + '"' + stDis(p) + (p.state === 'loading' ? ' aria-busy="true"' : '') + (p.demo ? ' data-demo="btn-loading"' : '') + '>' + (p.icon ? ICONS.arrow : '') + '<span>' + esc(p.label || 'Запросить КП') + '</span></button>';
 },
-css: `.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);padding:15px 32px;min-height:48px;background:transparent;color:var(--color-primary-ink);border:1px solid var(--color-primary-500);border-radius:var(--radius-local,var(--radius-xs));font:var(--font-weight-bold) var(--font-size-sm)/1.2 var(--font-body);text-transform:uppercase;letter-spacing:var(--tracking-wider);cursor:pointer;text-decoration:none;transition:background var(--duration-base) var(--ease-brand),color var(--duration-base) var(--ease-brand),border-color var(--duration-base) var(--ease-brand),transform .15s var(--ease-brand)}
+css: `.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);padding:15px 32px;min-height:48px;max-width:100%;background:transparent;color:var(--color-primary-ink);border:1px solid var(--color-primary-500);border-radius:var(--radius-local,var(--radius-xs));font:var(--font-weight-bold) var(--font-size-sm)/1.2 var(--font-body);text-transform:uppercase;letter-spacing:var(--tracking-wider);cursor:pointer;text-decoration:none;transition:background var(--duration-base) var(--ease-brand),color var(--duration-base) var(--ease-brand),border-color var(--duration-base) var(--ease-brand),transform .15s var(--ease-brand)}
 .ds-btn:hover,.ds-btn.is-hover{background:var(--color-primary-500);color:var(--color-text-inverse)}
 .ds-btn:active,.ds-btn.is-active{transform:translateY(1px)}
 .ds-btn--ghost{color:var(--color-text-primary);border-color:var(--color-line-soft)}
@@ -851,7 +913,6 @@ css: `.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:
 .ds-btn--solid.is-loading::after{border-color:var(--color-inverse-soft);border-top-color:var(--color-text-inverse)}
 @keyframes dsSpin{to{transform:rotate(360deg)}}`
 };
-
 R.input = {
 render(p) {
 const st = p.state || 'default', type = p.variant || p.type || 'text';
@@ -873,7 +934,8 @@ return '<label class="ds-field"><span class="ds-label">' + esc(p.label || 'На�
 css: `.ds-field{display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0}
 .ds-label{color:var(--color-text-secondary);font-size:var(--font-size-sm);text-transform:uppercase;letter-spacing:.6px;font-weight:var(--font-weight-semibold)}
 .ds-req{color:var(--color-primary-ink)}
-.ds-input{width:100%;padding:13px 15px;min-height:46px;background:transparent;border:1px solid var(--color-line-soft);border-radius:var(--radius-local,var(--radius-xs));color:var(--color-text-primary);font:var(--font-weight-regular) var(--font-size-base) var(--font-body);transition:border-color var(--duration-fast) var(--ease-brand)}
+.ds-input{width:100%;padding:13px 15px;min-height:46px;background:transparent;border:1px solid var(--color-line-soft);border-radius:var(--radius-local,var(--radius-xs));color:var(--color-text-primary);font:var(--font-weight-regular) var(--font-size-md) var(--font-body);transition:border-color var(--duration-fast) var(--ease-brand)}
+@media (min-width:992px){.ds-input{font-size:var(--font-size-base)}}
 .ds-input::placeholder{color:var(--color-text-muted)}
 .ds-input:focus,.ds-input.is-focus{outline:none;border-color:var(--color-primary-500)}
 .ds-input.is-invalid{border-color:var(--color-danger)}
@@ -882,7 +944,6 @@ css: `.ds-field{display:flex;flex-direction:column;gap:6px;text-align:left;min-w
 .ds-field-msg.is-error{color:var(--color-danger)}
 .ds-field-msg.is-ok{color:var(--color-success)}`
 };
-
 R.select = {
 render(p) {
 const st = p.state || 'default';
@@ -895,12 +956,12 @@ return '<label class="ds-field"><span class="ds-label">' + (p.variant === 'reque
 + opts.map(o => '<option>' + o + '</option>').join(NL)
 + '</select></label>';
 },
-css: `.ds-select{width:100%;min-height:46px;padding:12px 40px 12px 15px;background:transparent url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C5A059' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;background-size:12px;border:1px solid var(--color-line-soft);border-radius:var(--radius-local,var(--radius-xs));color:var(--color-text-primary);font:var(--font-weight-regular) var(--font-size-base) var(--font-body);appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color var(--duration-fast) var(--ease-brand)}
+css: `.ds-select{width:100%;min-height:46px;padding:12px 40px 12px 15px;background:transparent url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C5A059' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;background-size:12px;border:1px solid var(--color-line-soft);border-radius:var(--radius-local,var(--radius-xs));color:var(--color-text-primary);font:var(--font-weight-regular) var(--font-size-md) var(--font-body);appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color var(--duration-fast) var(--ease-brand)}
+@media (min-width:992px){.ds-select{font-size:var(--font-size-base)}}
 .ds-select:focus,.ds-select.is-focus{outline:none;border-color:var(--color-primary-500)}
 .ds-select:disabled{opacity:.5;cursor:not-allowed}
 .ds-select option{background:var(--color-bg-raised);color:var(--color-text-primary)}`
 };
-
 R.checkbox = {
 render(p) {
 const st = p.state || 'default', checked = st === 'checked' || p.checked;
@@ -915,7 +976,6 @@ css: `.ds-check{display:flex;align-items:flex-start;gap:10px;text-align:left;fon
 .ds-check a:hover{color:var(--color-primary-300)}
 .ds-check.is-disabled{opacity:.5;cursor:not-allowed}`
 };
-
 R.badge = {
 render(p) {
 const v = p.variant || 'neutral';
@@ -930,7 +990,6 @@ css: `.ds-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid 
 .ds-badge--info{color:var(--color-info);border-color:var(--color-info)}
 .ds-badge--counter{background:var(--color-primary-500);color:var(--color-text-inverse);border-color:transparent;border-radius:var(--radius-full);padding:4px 9px;font-weight:var(--font-weight-bold)}`
 };
-
 R.avatar = {
 render(p) {
 const sz = { xs: 28, sm: 40, md: 56, lg: 72, xl: 96 }[p.size || 'md'];
@@ -947,7 +1006,6 @@ css: `.ds-avatar{position:relative;display:inline-flex;align-items:center;justif
 .ds-avatar-dot[data-status="busy"]{background:var(--color-danger-strong)}
 .ds-avatar-dot[data-status="offline"]{background:var(--color-text-muted)}`
 };
-
 R.chip = {
 render(p) {
 if (p.demo) {
@@ -965,7 +1023,6 @@ css: `.ds-chip{background:transparent;border:1px solid var(--color-line-soft);bo
 .ds-chip:disabled{opacity:.45;cursor:not-allowed}
 .ds-chip-group{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}`
 };
-
 R.skeleton = {
 render(p) {
 if (p.variant === 'lines') {
@@ -987,7 +1044,6 @@ css: `.ds-sk-card{border:1px solid var(--color-line);border-radius:var(--radius-
 .ds-sk{background:linear-gradient(90deg,var(--color-bg-card) 25%,var(--color-bg-deep) 50%,var(--color-bg-card) 75%);background-size:200% 100%;animation:dsShimmer 1.4s linear infinite;border-radius:var(--radius-sm)}
 @keyframes dsShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}`
 };
-
 R.search = {
 render(p) {
 const foc = p.state === 'focus' ? ' is-focus' : '';
@@ -1011,15 +1067,16 @@ css: `.ds-search{display:flex;width:100%;max-width:520px}
 };
 
 const PROJECTS = {
-construction: { t: 'Завод «ТехноПром»', type: 'Промышленность • Строительство', c: 'Модульные пролёты 24 м, кран-балки, энергоэффективный контур.', tep: ['120 000 м²', '2024–2026', 'Генподряд'], s: 0, img: 'images/projects/technoprom-1600.webp', alt: 'Производственный корпус завода «ТехноПром»' },
-delivered: { t: 'Логистический хаб «Север»', type: 'Логистика • Сдан', c: 'Кросс-докинг, температурные зоны, автоматизированное хранение.', tep: ['85 000 м²', '2022–2024', 'EPC-контракт'], s: 1, img: 'images/projects/logichub-1600.jpg', alt: 'Логистический хаб «Север»' },
-design: { t: 'ТЦ «Галерея»', type: 'Ритейл • Проектирование', c: 'Многофункциональный ТЦ с подземным паркингом и фуд-кортом.', tep: ['64 000 м²', '2025–2027', 'Техзаказчик'], s: 2, img: 'images/projects/gallery-1600.jfif', alt: 'Торговый центр «Галерея»' }
+construction: { t: 'Завод «ТехноПром»', type: 'Промышленность • Строительство', c: 'Модульные пролёты 24 м, кран-балки, энергоэффективный контур.', tep: ['120 000 м²', '2024–2026', 'Генподряд'], s: 0, img: 'images/projects/opt/technoprom-800.webp', alt: 'Производственный корпус завода «ТехноПром»' },
+delivered: { t: 'Логистический хаб «Север»', type: 'Логистика • Сдан', c: 'Кросс-докинг, температурные зоны, автоматизированное хранение.', tep: ['85 000 м²', '2022–2024', 'EPC-контракт'], s: 1, img: 'images/projects/opt/logichub-800.webp', alt: 'Логистический хаб «Север»' },
+design: { t: 'ТЦ «Галерея»', type: 'Ритейл • Проектирование', c: 'Многофункциональный ТЦ с подземным паркингом и фуд-кортом.', tep: ['64 000 м²', '2025–2027', 'Техзаказчик'], s: 2, img: 'images/projects/opt/gallery-800.webp', alt: 'Торговый центр «Галерея»' }
 };
+
 R['card-project'] = {
 render(p) {
 const d = PROJECTS[p.variant || 'construction'];
 return '<article class="ds-pcard' + (p.state === 'hover' ? ' is-hover' : '') + '">'
-+ '<div class="ds-pcard-img">' + SKY(d.s) + '<img src="' + d.img + '" alt="' + esc(d.alt) + '" loading="lazy" decoding="async" onerror="this.remove()"></div>'
++ '<div class="ds-pcard-img">' + SKY(d.s) + '<img src="' + d.img + '" alt="' + esc(d.alt) + '" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()"></div>'
 + '<div class="ds-pcard-info"><h3>' + d.t + '</h3><p class="ds-pcard-type">' + d.type + '</p><p class="ds-pcard-c">' + d.c + '</p>'
 + '<ul class="ds-tep"><li><span>Площадь</span><span>' + d.tep[0] + '</span></li><li><span>Срок</span><span>' + d.tep[1] + '</span></li><li><span>Роль</span><span>' + d.tep[2] + '</span></li></ul>'
 + '</div></article>';
@@ -1038,7 +1095,6 @@ css: `.ds-pcard{display:flex;flex-direction:column;background:var(--color-bg-rai
 .ds-tep li{display:grid;grid-template-columns:1fr auto;gap:16px;font-size:var(--font-size-sm);color:var(--color-text-secondary);padding:5px 0}
 .ds-tep li span:last-child{color:var(--color-text-primary);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}`
 };
-
 const SERVICES = {
 genpodryad: ['Генеральный подряд', 'Строительно-монтажные работы, координация субподрядчиков, сдача объекта.'],
 epc: ['EPC-контракты', 'Проектирование + строительство «под ключ» с единой ответственностью.'],
@@ -1053,7 +1109,6 @@ css: `.ds-scard{padding:30px 24px;border:1px solid var(--color-line);border-radi
 .ds-scard h3{color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-xl)/1.3 var(--font-display);margin-bottom:12px}
 .ds-scard p{color:var(--color-text-secondary);font-size:var(--font-size-base)}`
 };
-
 const TENDERS = {
 t014: ['T-2026-014', 'Поставка металлоконструкций', 'Объект: индустриальный парк «Восток» • Приём заявок до 30.11.2028'],
 t021: ['T-2026-021', 'Субподряд: монолитные работы', 'Объект: завод «ТехноПром» • Требуется допуск СРО'],
@@ -1073,7 +1128,6 @@ css: `.ds-tender{display:grid;grid-template-columns:1fr auto;gap:20px;align-item
 .ds-tender p{color:var(--color-text-secondary);font-size:var(--font-size-sm)}
 @media (max-width:700px){.ds-tender{grid-template-columns:1fr}}`
 };
-
 const FAQS = [
 ['Чем занимается компания «МММ»?', '«МММ» — генеральный подрядчик и девелопер коммерческой недвижимости. Полный цикл: проектирование, разрешения, строительство, ввод в эксплуатацию и обслуживание.'],
 ['Как получить коммерческое предложение?', 'Заполните B2B-форму на главной: компания, ИНН, ФИО, должность, телефон и корпоративная почта. Менеджер свяжется в течение рабочего дня.'],
@@ -1099,7 +1153,6 @@ css: `.ds-faq{border:1px solid var(--color-line);border-radius:var(--radius-loca
 .ds-faq-a a{color:var(--color-primary-ink);text-decoration:underline;text-underline-offset:3px}
 .ds-faq-group{display:flex;flex-direction:column;gap:10px;width:100%}`
 };
-
 const KPIS = { area: ['500 000+', 'м² введено', 500000, '+'], objects: ['120+', 'объектов', 120, '+'], years: ['16', 'лет на рынке', 16, ''], iso: ['ISO', 'стандарты качества', 0, ''] };
 R.kpi = {
 render(p) {
@@ -1110,7 +1163,6 @@ css: `.ds-kpi{background:var(--color-bg-base);border:1px solid var(--color-line)
 .ds-kpi strong{display:block;color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-2xl)/1.2 var(--font-display);font-variant-numeric:tabular-nums}
 .ds-kpi span{font-size:var(--font-size-xs);color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:var(--tracking-wide)}`
 };
-
 R.task = {
 render(p) {
 const missed = p.missed !== undefined ? p.missed : (p.variant === 'missed' ? { label: '27 ноя · 10:00' } : null);
@@ -1146,21 +1198,24 @@ css: `.ds-task{background:var(--color-bg-raised);border:1px solid var(--color-li
 .ds-task-actions{display:flex;gap:8px}
 .ds-task-actions .ds-btn{flex:1}`
 };
-
 R.toast = {
 render(p) {
 const v = p.variant || 'gold';
 const ic = { success: ICONS.ok, error: ICONS.alert, info: ICONS.info, gold: ICONS.info }[v];
-return '<div class="ds-toast ds-toast--' + v + '"><span class="ds-toast-ic">' + ic + '</span><div class="ds-toast-body">' + esc(p.label || 'Заявка отправлена. Менеджер свяжется в течение рабочего дня.') + '</div><button class="ds-toast-x" aria-label="Закрыть"' + (p.demo ? ' data-demo="toast-close"' : '') + '>×</button><i class="ds-toast-bar"></i></div>';
+return '<div class="ds-toast ds-toast--' + v + '"><span class="ds-toast-ic">' + ic + '</span><div class="ds-toast-body">' + esc(p.label || 'Заявка отправлена. Менеджер свяжется в течение рабочего дня.') +
+(p.action ? '<br><button type="button" class="ds-toast-act"' + (p.demo ? ' data-demo="toast-action"' : '') + '>' + esc(p.action) + '</button>' : '') +
+'</div><button class="ds-toast-x" aria-label="Закрыть"' + (p.demo ? ' data-demo="toast-close"' : '') + '>×</button><i class="ds-toast-bar"></i></div>';
 },
-css: `.ds-toast{display:flex;align-items:flex-start;gap:10px;min-width:260px;max-width:380px;background:var(--color-bg-card);border:1px solid var(--color-line-strong);border-left:3px solid var(--color-primary-500);border-radius:var(--radius-local,var(--radius-xs));padding:14px 16px;box-shadow:var(--shadow-md);color:var(--color-text-primary);font-size:var(--font-size-base);position:relative;overflow:hidden}
+css: `.ds-toast{display:flex;align-items:flex-start;gap:10px;min-width:min(260px,100%);max-width:380px;background:var(--color-bg-card);border:1px solid var(--color-line-strong);border-left:3px solid var(--color-primary-500);border-radius:var(--radius-local,var(--radius-xs));padding:14px 16px;box-shadow:var(--shadow-md);color:var(--color-text-primary);font-size:var(--font-size-base);position:relative;overflow:hidden}
 .ds-toast--success{border-left-color:var(--color-success)}.ds-toast--success .ds-toast-ic{color:var(--color-success)}
 .ds-toast--error{border-left-color:var(--color-danger)}.ds-toast--error .ds-toast-ic{color:var(--color-danger)}
 .ds-toast--info{border-left-color:var(--color-info)}.ds-toast--info .ds-toast-ic{color:var(--color-info)}
 .ds-toast--gold .ds-toast-ic{color:var(--color-primary-ink)}
 .ds-toast-ic{flex:none;margin-top:2px}
 .ds-toast-body{flex:1;line-height:1.45}
-.ds-toast-x{background:none;border:0;color:var(--color-text-muted);font-size:var(--font-size-lg);cursor:pointer;line-height:1;padding:2px 6px;margin:-2px -6px 0 0;border-radius:var(--radius-xs)}
+.ds-toast-act{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 0;min-height:44px;color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-sm) var(--font-body);text-transform:uppercase;letter-spacing:1px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ds-toast-act:hover{color:var(--color-primary-300)}
+.ds-toast-x{background:none;border:0;color:var(--color-text-muted);font-size:var(--font-size-lg);cursor:pointer;line-height:1;min-width:44px;min-height:44px;display:grid;place-items:center;margin:-8px -12px -8px 0;border-radius:var(--radius-xs)}
 .ds-toast-x:hover{color:var(--color-text-primary);background:var(--color-primary-soft)}
 .ds-toast-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--color-primary-500);transform-origin:left;animation:dsBar 3.6s linear forwards}
 .ds-toast--success .ds-toast-bar{background:var(--color-success)}
@@ -1168,19 +1223,23 @@ css: `.ds-toast{display:flex;align-items:flex-start;gap:10px;min-width:260px;max
 .ds-toast--info .ds-toast-bar{background:var(--color-info)}
 @keyframes dsBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}`
 };
-
 R.header = {
 render(p) {
 const sc = p.variant === 'scrolled' || p.state === 'scrolled';
 const mob = p.state === 'mobile';
+const off = p.state === 'offline';
 const links = ['Главная', 'О компании', 'Услуги', 'Проекты', 'Партнёрам', 'Инвесторам', 'Документы', 'Контакты', 'FAQ'];
 return '<div class="ds-header' + (sc ? ' is-scrolled' : '') + (mob ? ' is-compact' : '') + '">'
 + '<div class="ds-header-bar">'
-+ '<a class="ds-logo" href="#/component/header"><span class="ds-logo-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span>МММ</a>'
++ '<a class="ds-logo" href="#/component/header"><span class="ds-logo-mark"><img src="images/logo.svg" alt="" onerror="this.remove()">М</span><span class="ds-logo-word">МММ</span></a>'
 + '<nav class="ds-header-nav' + (mob ? ' open' : '') + '" aria-label="Демо навигации">'
 + links.map((l, i) => '<a href="#/component/header"' + (i === 0 ? ' aria-current="page"' : '') + '>' + l + '</a>').join('')
 + '</nav>'
++ '<div class="ds-header-actions">'
++ '<span class="conn" data-state="' + (off ? 'offline' : 'online') + '" role="status" title="' + (off ? 'Нет соединения — данные из кэша' : 'Соединение активно') + '"><i aria-hidden="true"></i><span class="conn-text">' + (off ? 'Оффлайн' : 'Онлайн') + '</span></span>'
++ '<button type="button" class="icon-btn" aria-label="Установить приложение" title="Установить приложение">' + ICONS.install + '</button>'
 + '<button type="button" class="ds-header-burger" aria-label="Меню" aria-expanded="' + (mob ? 'true' : 'false') + '"' + (p.demo ? ' data-demo="header-burger"' : '') + '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>'
++ '</div>'
 + '</div></div>';
 },
 css: `.ds-header{background:var(--color-bg-base);border-bottom:1px solid var(--color-line);transition:box-shadow var(--duration-base) var(--ease-brand)}
@@ -1193,7 +1252,8 @@ css: `.ds-header{background:var(--color-bg-base);border-bottom:1px solid var(--c
 .ds-header-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-left:auto;min-width:0}
 .ds-header-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:var(--tracking-wide);font-weight:var(--font-weight-semibold);color:var(--color-text-primary);white-space:nowrap;transition:color var(--duration-base) var(--ease-brand)}
 .ds-header-nav a:hover,.ds-header-nav a[aria-current]{color:var(--color-primary-ink)}
-.ds-header-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;flex:none;background:none;border:1px solid var(--color-line);border-radius:var(--radius-xs);color:var(--color-primary-ink);cursor:pointer;transition:border-color var(--duration-fast) var(--ease-brand),background var(--duration-fast) var(--ease-brand)}
+.ds-header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.ds-header-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;background:none;border:1px solid var(--color-line);border-radius:var(--radius-xs);color:var(--color-primary-ink);cursor:pointer;transition:border-color var(--duration-fast) var(--ease-brand),background var(--duration-fast) var(--ease-brand)}
 .ds-header-burger:hover{border-color:var(--color-primary-500);background:var(--color-primary-soft)}
 .ds-header.is-compact .ds-header-burger{display:inline-flex}
 .ds-header.is-compact .ds-header-nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0 0;padding-top:8px;border-top:1px solid var(--color-line)}
@@ -1215,7 +1275,6 @@ css: `.ds-header{background:var(--color-bg-base);border-bottom:1px solid var(--c
 .ds-header-nav a[aria-current]{border-left-color:var(--color-primary-500);background:var(--color-primary-soft)}
 }`
 };
-
 R.footer = {
 render() {
 const links = ['Инвесторам', 'Партнёрам / Тендеры', 'Документы', 'FAQ', 'Design System'];
@@ -1224,7 +1283,7 @@ return '<footer class="ds-footer">'
 + '<div class="ds-footer-links">' + links.map(l => '<a href="#/component/footer">' + l + '</a>').join('') + '<a href="tel:+74950000000">+7 (495) 000-00-00</a></div>'
 + '<p class="ds-footer-c">© 2026 Строительная компания «Мы Можем Многое». Все права защищены.</p></footer>';
 },
-css: `.ds-footer{background:var(--color-bg-deep);border-top:1px solid var(--color-line);padding:40px 24px 24px;text-align:center}
+css: `.ds-footer{background:var(--color-bg-deep);border-top:1px solid var(--color-line);padding:40px 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
 .ds-footer-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
 .ds-footer-mark{position:relative;overflow:hidden;width:44px;height:44px;border:1px solid var(--color-primary-500);display:grid;place-items:center;color:var(--color-primary-ink);font:var(--font-weight-bold) var(--font-size-lg) var(--font-display);flex:none}
 .ds-footer-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1235,7 +1294,6 @@ css: `.ds-footer{background:var(--color-bg-deep);border-top:1px solid var(--colo
 .ds-footer-links a:hover{color:var(--color-primary-ink)}
 .ds-footer-c{color:var(--color-text-muted);font-size:var(--font-size-sm)}`
 };
-
 R.modal = {
 render(p) {
 const preview = p.state === 'open'
@@ -1248,6 +1306,7 @@ css: `.ds-modal{display:none;position:fixed;inset:0;z-index:2000;background:var(
 .ds-modal.show{display:flex;animation:dsFade var(--duration-fast) var(--ease-brand)}
 @keyframes dsFade{from{opacity:0}to{opacity:1}}
 .ds-modal-box{width:min(440px,100%);max-height:90vh;overflow-y:auto;background:var(--color-bg-raised);border:1px solid var(--color-primary-500);border-radius:var(--radius-local,var(--radius-xs));padding:30px;position:relative;box-shadow:var(--shadow-lg);animation:dsUp .25s var(--ease-brand)}
+@supports (height:100dvh){.ds-modal-box{max-height:calc(100dvh - 24px)}}
 @keyframes dsUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .ds-modal-close{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--color-primary-ink);font-size:var(--font-size-xl);cursor:pointer;line-height:1;border-radius:var(--radius-xs)}
 .ds-modal-close:hover{background:var(--color-primary-soft)}
@@ -1257,13 +1316,12 @@ css: `.ds-modal{display:none;position:fixed;inset:0;z-index:2000;background:var(
 .ds-modal-demo{text-align:center;width:100%}
 .ds-modal-preview{display:flex;justify-content:center;background:var(--color-scrim);padding:20px;margin-top:16px;border-radius:var(--radius-local,var(--radius-xs));text-align:left}`
 };
-
 const ST_TASKS = [
 { title: 'Подготовить еженедельный отчёт для команды', meta: 'Работа · Аналитика', freq: 'Каждую пятницу', next: new Date(2026, 11, 4, 10, 0).getTime(), missed: { label: '27 ноя · 10:00' } },
 { title: 'Проверить почту', meta: 'Работа · Входящие', freq: 'Каждый день', next: new Date(2026, 11, 4, 9, 0).getTime() },
 { title: 'Оплатить сервисы', meta: 'Финансы', freq: 'Каждый месяц', next: new Date(2027, 0, 1, 12, 0).getTime() }
 ];
-const CSS_DEPS = { search: ['input', 'button'], tender: ['badge', 'button'], task: ['button', 'badge'], modal: ['button', 'input'], 'smart-tasks': ['task', 'skeleton', 'button', 'badge'] };
+const CSS_DEPS = { search: ['input', 'button'], tender: ['badge', 'button'], task: ['button', 'badge'], modal: ['button', 'input'], 'smart-tasks': ['task', 'skeleton', 'button', 'badge'], header: ['button'], 'chat-bubble': [], 'chat-quick-replies': ['chip'], 'chat-widget': ['chat-bubble', 'chat-quick-replies', 'button', 'input', 'avatar', 'skeleton', 'badge'] };
 R['smart-tasks'] = {
 render(p) {
 const st = p.state || 'default';
@@ -1309,7 +1367,53 @@ css: `.ds-st{width:100%;max-width:420px;background:var(--color-bg-raised);border
 .ds-st-ic--empty{background:#FFFDF8;color:var(--color-primary-ink)}
 .ds-st-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}`
 };
-
+R['chat-bubble'] = {
+render(p) {
+const role = p.variant || 'bot';
+const st = p.state || 'default';
+return '<div class="ds-chat-msg ds-chat-msg--' + role + (st === 'error' ? ' is-error' : '') + '">' + esc(p.label || (role === 'user' ? 'Покажи проекты по логистике' : 'Нашёл объектов: 1. Листайте карточки.')) +
+'<span class="ds-chat-time">' + (role === 'system' ? 'система' : '12:40') + (st === 'queued' ? ' · в очереди' : st === 'error' ? ' · ошибка' : ' ✓') + '</span></div>';
+},
+css: `.ds-chat-msg{max-width:86%;padding:10px 12px;border-radius:var(--radius-lg);font-size:var(--font-size-base);line-height:1.5;background:var(--color-bg-card);border:1px solid var(--color-line);color:var(--color-text-primary);align-self:flex-start;border-bottom-left-radius:var(--radius-xs)}
+.ds-chat-msg--user{align-self:flex-end;background:var(--color-primary-soft);border-color:var(--color-line-strong);border-bottom-left-radius:var(--radius-lg);border-bottom-right-radius:var(--radius-xs)}
+.ds-chat-msg--system{align-self:center;background:none;border:0;color:var(--color-text-muted);font-size:var(--font-size-sm);text-align:center}
+.ds-chat-msg.is-error{border-color:var(--color-danger)}
+.ds-chat-time{display:block;margin-top:4px;font:600 10px var(--font-mono);color:var(--color-text-muted);text-align:right}`
+};
+R['chat-quick-replies'] = {
+render(p) {
+const st = p.state || 'default';
+return '<div class="ds-chat-qr" role="group" aria-label="Быстрые ответы">' + ['Услуги', 'Проекты', 'Тендеры', 'Запросить КП'].map((l, i) => '<button type="button" class="ds-chip' + (st === 'selected' && i === 0 ? ' is-active' : '') + '"' + (st === 'disabled' ? ' disabled' : '') + '>' + l + '</button>').join('') + '</div>';
+},
+css: `.ds-chat-qr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}.ds-chat-qr .ds-chip{white-space:nowrap;flex:none}`
+};
+R['chat-widget'] = {
+render(p) {
+const st = p.state || 'empty';
+if (st === 'closed') return '<button type="button" class="ds-chat-fab" aria-label="Открыть чат"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></svg><span class="ds-chat-fab-badge">1</span></button>';
+const conn = st === 'offline' ? 'offline' : st === 'syncing' ? 'syncing' : 'online';
+const connTxt = st === 'offline' ? 'Оффлайн' : st === 'syncing' ? 'Синхронизация…' : 'Онлайн';
+let log;
+if (st === 'loading') log = R.skeleton.render({ variant: 'lines' });
+else log = R['chat-bubble'].render({ variant: 'bot' }) + R['chat-bubble'].render({ variant: 'user' }) + (st === 'error' ? R['chat-bubble'].render({ variant: 'system', label: 'Сервер недоступен — отвечаю локально' }) : '');
+return '<div class="ds-chat" style="position:static;width:100%;max-width:380px;height:420px;display:flex;flex-direction:column">' +
+'<div class="ds-chat-head"><span class="ds-avatar" style="--av:36px">П</span><div class="ds-chat-id"><b>Прораб · МММ</b><span class="ds-chat-conn" data-state="' + conn + '"><i></i>' + connTxt + '</span></div></div>' +
+'<div class="ds-chat-log" style="display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;padding:14px">' + log + '</div>' +
+R['chat-quick-replies'].render({}) +
+'<div class="ds-chat-input"><input class="ds-input" placeholder="Напишите сообщение…" aria-label="Сообщение ассистенту"><button type="button" class="ds-btn ds-btn--solid ds-btn--sm" aria-label="Отправить">➤</button></div></div>';
+},
+css: `.ds-chat{background:var(--color-bg-raised);border:1px solid var(--color-line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.ds-chat-head{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--color-bg-deep);border-bottom:1px solid var(--color-line)}
+.ds-chat-id b{display:block;font-size:var(--font-size-base)}
+.ds-chat-conn{display:inline-flex;align-items:center;gap:6px;font-size:var(--font-size-xs);color:var(--color-text-secondary)}
+.ds-chat-conn i{width:8px;height:8px;border-radius:var(--radius-full);background:var(--color-success)}
+.ds-chat-conn[data-state="offline"] i{background:var(--color-warning)}.ds-chat-conn[data-state="syncing"] i{background:var(--color-info)}
+.ds-chat-input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--color-line);background:var(--color-bg-deep)}
+.ds-chat-input .ds-input{flex:1;font-size:16px}
+.ds-chat-fab{position:relative;width:56px;height:56px;border-radius:var(--radius-full);border:1px solid var(--color-primary-700);background:var(--color-primary-500);color:var(--color-text-inverse);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-glow)}
+.ds-chat-fab svg{width:24px;height:24px}
+.ds-chat-fab-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:var(--radius-full);background:var(--color-danger-strong);color:#fff;font:700 11px/20px var(--font-body);text-align:center}`
+};
 injectStyle('ds-comp-css', Object.values(R).map(r => r.css).join(NL));
 
 /* ================= САЙДБАР ================= */
@@ -1395,13 +1499,16 @@ const t0 = performance.now(), dur = 900;
 const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(target * e).toLocaleString('ru-RU') + suf; if (k < 1) requestAnimationFrame(tick); };
 requestAnimationFrame(tick);
 }
+
 /* ================= ОБЗОР ================= */
+
 function pageOverview() {
 const total = Object.values(CFG.tokens).flat().length;
 const variants = CFG.components.reduce((s, c) => s + c.variants.length, 0);
 const counts = lv => CFG.components.filter(c => c.level === lv);
 const pal = [['#070D1E', 'Navy'], ['#0D1731', 'Raised'], ['#111D3A', 'Card'], ['#C5A059', 'Gold'], ['#DFB86C', 'Hover'], ['#5FA8E8', 'Steel'], ['#E8A33D', 'Amber'], ['#D92D20', 'Signal']];
-const objs = [['images/projects/technoprom-1600.webp', 'Завод «ТехноПром»'], ['images/projects/logichub-1600.jpg', 'Хаб «Север»'], ['images/projects/gallery-1600.jfif', 'ТЦ «Галерея»'], ['images/projects/mmmPlaza-1600.jpg', 'БЦ «MMM Plaza»'], ['images/projects/park-1600.jpg', 'Парк «Восток»'], ['images/projects/complex-1600.jpg', 'ПК «Металл»']];
+const objs = [['images/projects/opt/technoprom-800.webp', 'Завод «ТехноПром»'], ['images/projects/opt/logichub-800.webp', 'Хаб «Север»'], ['images/projects/opt/gallery-800.webp', 'ТЦ «Галерея»'], ['images/projects/opt/mmmplaza-800.webp', 'БЦ «MMM Plaza»'], ['images/projects/opt/park-800.webp', 'Парк «Восток»'], ['images/projects/opt/complex-800.webp', 'ПК «Металл»']];
+
 const steps = [
 ['01', 'Аудит', CFG.audit.rows.length + ' повторяющийся элемент сайта классифицирован по уровням атомарного дизайна.', '#/audit', 'Смотреть аудит'],
 ['02', 'Токены', total + ' семантических переменных: цвет, типографика, отступы, радиусы, тени, motion.', '#/tokens', 'Открыть токены'],
@@ -1410,9 +1517,9 @@ const steps = [
 ['05', 'Инструменты', 'Проверка контраста WCAG и экспорт CSS / JSON / SCSS / config.', '#/contrast', 'Инструменты']
 ];
 return '<section>'
-+ '<p class="eyebrow">Дизайн-система · Генподрядчик и девелопер</p>'
++ '<p class="eyebrow">Дизайн-система · Генподрядчик и девелопер · PWA v' + CFG.meta.version + '</p>'
 + '<h1 class="hero-t">Единый язык интерфейса <span>МММ</span></h1>'
-+ '<p class="lead">Аудит сайта, ' + total + ' семантических токенов, ' + CFG.components.length + ' компонентов с вариантами и состояниями, живая документация, Playground, экспорт и проверка контраста.</p>'
++ '<p class="lead">Аудит сайта, ' + total + ' семантических токенов, ' + CFG.components.length + ' компонентов с вариантами и состояниями, живая документация, Playground, экспорт и проверка контраста. Сайт работает как устанавливаемое PWA с оффлайн-режимом.</p>'
 + '<div class="hero-actions"><a class="ds-btn ds-btn--solid ds-btn--md" href="#/component/button"><span>Открыть библиотеку</span>' + ICONS.arrow + '</a>'
 + '<a class="ds-btn ds-btn--ghost ds-btn--md" href="#/playground"><span>Playground</span></a></div>'
 + '<div class="kpi-row">'
@@ -1441,9 +1548,9 @@ return '<section>'
 + '<p style="color:var(--color-text-secondary);max-width:640px;font-weight:300;font-size:var(--font-size-md)">Строим промышленные, логистические и коммерческие объекты премиум-уровня. Полный цикл: от проектирования до ввода в эксплуатацию и обслуживания.</p>'
 + '</div>'
 + '<div class="sec-h reveal"><span class="sec-num">04</span><h2>Объекты компании</h2></div>'
-+ '<p class="sec-sub reveal">Реальные ассеты проекта (1600px). Те же файлы используют карточки проектов; при отсутствии файла карточка откатывается к SVG-чертежу.</p>'
-+ '<div class="obj-grid reveal">' + objs.map(o => '<figure class="obj-card"><img src="' + o[0] + '" alt="' + o[1] + '" loading="lazy" onerror="this.closest(\'.obj-card\').style.display=\'none\'"><figcaption>' + o[1] + '</figcaption></figure>').join('') + '</div>'
-+ '<div class="note reveal"><b>Принципы.</b> Значения — только через токены. У каждого интерактивного компонента 4–5 состояний. Контраст текста ≥ 4.5:1 и тач-зоны ≥ 44px проверяются живым чекером, а не на глаз. Документация не расходится с кодом: превью, сниппеты и экспорт рендерятся из одного реестра.</div>';
++ '<p class="sec-sub reveal">Реальные ассеты проекта (1600px). Те же файлы используют карточки проектов; Service Worker прогревает их кэш, при отсутствии файла карточка откатывается к SVG-чертежу.</p>'
++ '<div class="obj-grid reveal">' + objs.map(o => '<figure class="obj-card"><img src="' + o[0] + '" alt="' + o[1] + '" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.closest(\'.obj-card\').style.display=\'none\'"><figcaption>' + o[1] + '</figcaption></figure>').join('') + '</div>'
++ '<div class="note reveal"><b>Принципы.</b> Значения — только через токены. У каждого интерактивного компонента 4–5 состояний. Контраст текста ≥ 4.5:1 и тач-зоны ≥ 44px проверяются живым чекером, а не на глаз. Документация не расходится с кодом: превью, сниппеты и экспорт рендерятся из одного реестра. <b>PWA-слой</b> (manifest.json, sw.js, pwa.js, pwa.css, offline.html) подключён ко всем страницам, включая эту: оффлайн-навигация, установка на домашний экран, очередь заявок и обновление через тост.</div>';
 }
 /* ================= ТОКЕНЫ ================= */
 function pageTokens() {
@@ -1462,7 +1569,7 @@ return '<p class="eyebrow">Этап 2 · Единый источник прав�
 + '<div class="hero-actions"><a class="ds-btn ds-btn--solid ds-btn--sm" href="#/export">' + ICONS.dl + '<span>Экспорт CSS / JSON / SCSS</span></a><a class="ds-btn ds-btn--ghost ds-btn--sm" href="#/contrast"><span>Проверить контраст</span></a></div>'
 + '<div class="sec-h reveal"><span class="sec-num">C</span><h2>Цвет · ' + T.color.length + '</h2></div>'
 + '<div class="sw-grid reveal">' + swatches + '</div>'
-+ '<div class="note reveal"><b>primary-ink</b> — текстовобезопасное золото: #C5A059 на тёмном (7.9:1) и #8A6D2F на светлом (4.7:1). Фирменный primary-500 при этом не меняется — он живёт в заливках, где текст-inverse даёт 7.9:1 в обеих темах.</div>'
++ '<div class="note reveal"><b>primary-ink</b> — текстовобезопасное золото: #C5A059 на тёмном (7.9:1) и #8A6D2F на светлом (4.7:1). Фирменный primary-500 при этом не меняется — он живёт в заливках, где текст-inverse даёт 7.9:1 в обеих темах. <b>text-muted</b> усилен до α .88 (Dark) / .78 (Light): 4.6–5.4:1 и 4.7–6.5:1 на всех фонах — AA для мелкого текста; полупрозрачность(components) сохраняется, контраст проверяется после наложения на фон.</div>'
 + '<div class="sec-h reveal"><span class="sec-num">T</span><h2>Типографика · ' + T.type.length + '</h2></div>'
 + '<div class="reveal">' + typeRows + weights + '</div>'
 + '<div class="sec-h reveal"><span class="sec-num">S</span><h2>Отступы · шкала 4px</h2></div>'
@@ -1548,6 +1655,7 @@ if (c.sizes) h += '<label class="ctl"><span class="ctl-l">Size</span><select cla
 if (c.states.length > 1) h += '<label class="ctl"><span class="ctl-l">State</span><select class="sb-ctrl" data-sb="state">' + c.states.map(s => '<option' + (p.state === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></label>';
 if (c.flags.labelable) h += '<label class="ctl"><span class="ctl-l">Label</span><input type="text" class="sb-ctrl" data-sb="label" value="' + esc(p.label || '') + '" maxlength="40"></label>';
 if (c.id === 'skeleton' && p.variant === 'lines') h += '<div class="ctl"><span class="ctl-l">Rows · ' + (p.rows || 4) + '</span><div class="ctl-range"><input type="range" class="sb-ctrl" data-sb="rows" min="2" max="6" step="1" value="' + (p.rows || 4) + '" aria-label="Количество строк"><output>' + (p.rows || 4) + '</output></div></div>';
+if (c.id === 'toast') h += '<label class="tgl"><input type="checkbox" class="sb-ctrl" data-sb="action"' + (p.action ? ' checked' : '') + '><span class="tgl-track"></span>Кнопка «Обновить»</label>';
 h += '<label class="tgl"><input type="checkbox" class="sb-ctrl" data-sb="demo"' + (p.demo ? ' checked' : '') + '><span class="tgl-track"></span>Живое демо</label>';
 return h;
 }
@@ -1557,11 +1665,12 @@ SB = { c: c, p: Object.assign(defaults(c), { demo: true }) };
 $('#sbCtls').innerHTML = sbControls(c, SB.p);
 updateSB();
 }
+function sbProps(p) { const q = Object.assign({}, p); if (q.action === true) q.action = 'Обновить'; else if (!q.action) delete q.action; return q; }
 function updateSB() {
 if (!SB) return;
 const stage = $('#sbPreview'); if (!stage) return;
-stage.innerHTML = R[SB.c.id].render(SB.p);
-$('#sbCodeWrap').innerHTML = codeBlock('sbCode', 'html', R[SB.c.id].render(Object.assign({}, SB.p, { demo: false })), 'HTML · текущие props');
+stage.innerHTML = R[SB.c.id].render(sbProps(SB.p));
+$('#sbCodeWrap').innerHTML = codeBlock('sbCode', 'html', R[SB.c.id].render(sbProps(Object.assign({}, SB.p, { demo: false }))), 'HTML · текущие props');
 $$('[data-count]', stage).forEach(countUp);
 }
 function handleSB(el) {
@@ -1606,6 +1715,7 @@ if (c.flags.labelable) h += '<label class="ctl"><span class="ctl-l">Label</span>
 if (c.id === 'skeleton' && p.variant === 'lines') h += '<div class="ctl"><span class="ctl-l">Rows · ' + (p.rows || 4) + '</span><div class="ctl-range"><input type="range" data-pg="rows" min="2" max="6" step="1" value="' + (p.rows || 4) + '" aria-label="Количество строк"><output>' + (p.rows || 4) + '</output></div></div>';
 if (c.flags.iconable) h += '<label class="tgl"><input type="checkbox" data-pg="icon"' + (p.icon ? ' checked' : '') + '><span class="tgl-track"></span>Иконка</label>';
 if (c.flags.fullable) h += '<label class="tgl"><input type="checkbox" data-pg="full"' + (p.full ? ' checked' : '') + '><span class="tgl-track"></span>Ширина 100%</label>';
+if (c.id === 'toast') h += '<label class="tgl"><input type="checkbox" data-pg="action"' + (p.action ? ' checked' : '') + '><span class="tgl-track"></span>Кнопка «Обновить»</label>';
 h += '<div class="ctl"><span class="ctl-l">Радиус · ' + PG.radius + 'px</span><div class="ctl-range"><input type="range" data-pg="radius" min="0" max="16" step="1" value="' + PG.radius + '" aria-label="Радиус скругления"><output id="pgRadOut">' + PG.radius + 'px</output></div></div>'
 + '<div class="ctl"><span class="ctl-l">Масштаб</span><div class="ctl-range"><input type="range" data-pg="scale" min="75" max="150" step="5" value="' + PG.scale + '" aria-label="Масштаб превью"><output id="pgScaleOut">' + PG.scale + '%</output></div></div>'
 + '<label class="ctl"><span class="ctl-l">Тема</span><select data-pg="theme"><option value="dark"' + (THEME() === 'dark' ? ' selected' : '') + '>Dark · сайт</option><option value="light"' + (THEME() === 'light' ? ' selected' : '') + '>Light · виджет</option></select></label>'
@@ -1624,12 +1734,12 @@ const stage = $('#pgStage'), obj = $('#pgObj'); if (!stage || !obj) return;
 stage.classList.toggle('grid-on', PG.grid);
 stage.style.setProperty('--radius-local', PG.radius + 'px');
 const s = PG.scale / 100;
-obj.classList.toggle('pg-obj--fill', ['header', 'footer', 'smart-tasks'].indexOf(PG.component) > -1);
+obj.classList.toggle('pg-obj--fill', ['header', 'footer', 'smart-tasks', 'chat-widget'].indexOf(PG.component) > -1);
 obj.style.setProperty('--s', s);
-obj.innerHTML = R[PG.component].render(PG.p);
+obj.innerHTML = R[PG.component].render(sbProps(PG.p));
 const w = obj.offsetWidth, h = obj.offsetHeight;
 obj.style.margin = ((s - 1) * h / 2).toFixed(1) + 'px ' + ((s - 1) * w / 2).toFixed(1) + 'px';
-const code = PG.tab === 'html' ? R[PG.component].render(PG.p) : R[PG.component].css;
+const code = PG.tab === 'html' ? R[PG.component].render(sbProps(PG.p)) : R[PG.component].css;
 $('#pgCode').innerHTML = hl(code, PG.tab);
 $('#pgCodeLang').textContent = (PG.tab === 'html' ? 'HTML' : 'CSS') + ' · текущее состояние';
 }
@@ -1642,6 +1752,7 @@ if (c.flags.labelable && c.labels) p.label = c.labels[Math.floor(Math.random() *
 if (c.flags.iconable) p.icon = Math.random() > .5;
 if (c.flags.fullable) p.full = false;
 if (c.id === 'skeleton') p.rows = 2 + Math.floor(Math.random() * 5);
+if (c.id === 'toast') p.action = Math.random() > .5;
 PG.radius = Math.floor(Math.random() * 17);
 PG.scale = 90 + Math.floor(Math.random() * 9) * 5;
 $('#pgRail').innerHTML = pgRailHTML(); updatePG();
@@ -1674,34 +1785,37 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();`
 };
 function pgDownload() {
-const html = R[PG.component].render(PG.p);
+const html = R[PG.component].render(sbProps(PG.p));
 const ids = [PG.component].concat(CSS_DEPS[PG.component] || []);
 const cssAll = ids.filter((v, i, a) => a.indexOf(v) === i).map(i => R[i].css).join(NL);
 const extra = EXPORT_HTML[PG.component] || '';
 const js = EXPORT_JS[PG.component] || '';
+const connCSS = PG.component === 'header' ? '.conn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border:1px solid var(--color-line);border-radius:var(--radius-xs);font:600 10px/1 var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--color-text-secondary)}.conn i{width:8px;height:8px;border-radius:999px;background:var(--color-success)}.conn[data-state="offline"]{color:var(--color-warning);border-color:var(--color-warning)}.conn[data-state="offline"] i{background:var(--color-warning)}.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--color-line);color:var(--color-primary-ink);cursor:pointer}' + NL : '';
 const doc = '<!DOCTYPE html>' + NL
 + '<html lang="ru" data-theme="' + THEME() + '">' + NL
 + '<head>' + NL + '<meta charset="UTF-8">' + NL
-+ '<meta name="viewport" content="width=device-width, initial-scale=1.0">' + NL
++ '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">' + NL
++ '<meta name="theme-color" content="' + (THEME() === 'dark' ? '#070D1E' : '#FAFAF7') + '">' + NL
 + '<title>МММ DS — ' + PG.component + '</title>' + NL
 + '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">' + NL
 + '<style>' + NL + tokenCSS()
 + 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--color-bg-base);color:var(--color-text-primary);font-family:var(--font-body);padding:32px}' + NL
 + '[hidden]{display:none!important}' + NL
-+ cssAll + NL + '</style>' + NL + '</head>' + NL + '<body>' + NL + html + NL + extra + NL
++ connCSS + cssAll + NL + '</style>' + NL + '</head>' + NL + '<body>' + NL + html + NL + extra + NL
 + (js ? '<script>' + NL + js + NL + '<\/script>' + NL : '')
 + '</body>' + NL + '</html>';
 download('mmm-' + PG.component + '.html', doc, 'text/html');
 }
 /* ================= КОНТРАСТ ================= */
 const CT = { fg: '#C5A059', bg: '#070D1E' };
-const CT_PAIRS = [['--color-primary-500', '--color-bg-base'], ['--color-primary-ink', '--color-bg-raised'], ['--color-text-primary', '--color-bg-base'], ['--color-text-secondary', '--color-bg-raised'], ['--color-text-secondary', '--color-bg-card'], ['--color-text-inverse', '--color-primary-500'], ['--color-danger', '--color-bg-raised'], ['--color-info', '--color-bg-card']];
+const CT_PAIRS = [['--color-primary-500', '--color-bg-base'], ['--color-primary-ink', '--color-bg-raised'], ['--color-text-primary', '--color-bg-base'], ['--color-text-secondary', '--color-bg-raised'], ['--color-text-secondary', '--color-bg-card'], ['--color-text-muted', '--color-bg-card'], ['--color-text-muted', '--color-bg-raised'], ['--color-text-inverse', '--color-primary-500'], ['--color-danger', '--color-bg-raised'], ['--color-info', '--color-bg-card']];
 const tokByVar = v => CFG.tokens.color.find(t => t.v === v);
 function pageContrast() {
 const hexTokens = CFG.tokens.color.filter(t => t.val.charAt(0) === '#');
 const opts = sel => hexTokens.map(t => '<option value="' + esc(tokenVal(t)) + '"' + (tokenVal(t).toUpperCase() === sel.toUpperCase() ? ' selected' : '') + '>' + t.v.replace('--color-', '') + '</option>').join('');
 const rows = CT_PAIRS.map(pr => {
-const fv = tokenVal(tokByVar(pr[0])), bv = tokenVal(tokByVar(pr[1])), r = ratio(fv, bv);
+const bv = flatten(tokenVal(tokByVar(pr[1])), '#000000');
+const fv = flatten(tokenVal(tokByVar(pr[0])), bv), r = ratio(fv, bv);
 return '<tr class="pair-row" tabindex="0" role="button" data-action="ct-pair" data-fg="' + fv + '" data-bg="' + bv + '" title="Загрузить пару в чекер"><td><span class="pair-duo"><i style="background:' + fv + '"></i><i style="background:' + bv + '"></i></span>' + pr[0].replace('--color-', '') + ' / ' + pr[1].replace('--color-', '') + '</td><td style="font-family:var(--font-mono)">' + r.toFixed(2) + ':1</td><td><span class="ds-badge ds-badge--sm ds-badge--' + (r >= 7 ? 'success' : r >= 4.5 ? 'gold' : 'danger') + '">' + (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'FAIL') + '</span></td></tr>';
 }).join('');
 return '<p class="eyebrow">Инструмент · WCAG 2.1 в реальном времени</p>'
@@ -1715,7 +1829,7 @@ return '<p class="eyebrow">Инструмент · WCAG 2.1 в реальном 
 + '<div class="ct-verdicts" id="ctVerdicts"></div>'
 + '<div class="ct-preview" id="ctPreview"><p>Съешь же ещё этих мягких французских булок — 14px, обычный текст интерфейса.</p><h3>Запросить КП — 24px bold</h3></div></div>'
 + '<div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Пара токенов (' + (THEME() === 'dark' ? 'Dark' : 'Light') + ')</th><th>Ratio</th><th>Вердикт</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-+ '<div class="note" style="margin-top:14px"><b>Зачем primary-ink.</b> Фирменное золото #C5A059 на светлой бумаге даёт лишь 2.4:1 — поэтому для текстовых ролей в Light-теме токен переключается на #8A6D2F (4.7:1). Заливки при этом остаются фирменными. Кликните строку таблицы, чтобы загрузить пару в чекер.</div></div></div>';
++ '<div class="note" style="margin-top:14px"><b>Зачем primary-ink.</b> Фирменное золото #C5A059 на светлой бумаге даёт лишь 2.4:1 — поэтому для текстовых ролей в Light-теме токен переключается на #8A6D2F (4.7:1). Заливки при этом остаются фирменными. <b>Полупрозрачные токены</b> (text-muted) предварительно накладываются на фон пары — чекер показывает реальный контраст отрисованного текста. Кликните строку таблицы, чтобы загрузить пару в чекер.</div></div></div>';
 }
 function mountContrast() { updateContrast(); }
 function updateContrast() {
@@ -1892,6 +2006,7 @@ const a = t.dataset.action, dm = t.dataset.demo;
 if (a === 'copy') { const src = $(t.dataset.copy); if (src) copyText(src.textContent); return; }
 if (a === 'copy-text') { copyText(t.dataset.copyText); return; }
 if (a === 'toast-close') { dismissToast(t.closest('.ds-toast')); return; }
+if (a === 'toast-action') { const tt = t.closest('.ds-toast'); if (tt && tt._action) tt._action(); dismissToast(tt); return; }
 if (a === 'modal-open') { openModal(); return; }
 if (a === 'modal-close') { closeModal(); return; }
 if (a === 'search-go') { location.hash = t.dataset.nav; closeSearch(); $('#searchInput').value = ''; return; }
@@ -1955,7 +2070,7 @@ if (obj) { const s = PG.scale / 100; obj.style.margin = ((s - 1) * obj.offsetHei
 return;
 }
 if (dm === 'ease-play') { $$('.ease-dot').forEach(d => { d.classList.remove('run'); void d.offsetWidth; d.classList.add('run'); }); return; }
-if (dm === 'st-mic') { toast('Голосовой ввод задачи — демо (microphone_icon.svg)', 'info'); return; }
+if (dm === 'st-mic') { toast('Голосовой ввод задачи — демо (microphone_icon.svg). Оффлайн распознавание недоступно — создайте задачу вручную.', 'info'); return; }
 if (dm === 'st-create') { toast('Форма создания задачи открывается в компоненте Modal (демо)', 'gold'); return; }
 if (dm === 'st-settings') { toast('Настройки повторений — демо', 'info'); return; }
 if (dm === 'st-retry') {
@@ -1968,6 +2083,7 @@ if (cur) { cur.outerHTML = R['smart-tasks'].render({ state: 'default', demo: tru
 }, 900);
 return;
 }
+if (dm === 'toast-action') { toast('Действие тоста выполнено (демо). В PWA здесь активируется новая версия Service Worker.', 'success'); return; }
 if (dm === 'toast-close') {
 const el2 = t.closest('.ds-toast');
 if (el2 && el2.parentElement && el2.parentElement.id === 'toasts') dismissToast(el2);
@@ -2095,5 +2211,6 @@ syncThemeBtn();
 PG.p = pgDefaults(PG.component);
 route();
 </script>
+<script src="pwa.js"></script>
 </body>
 </html>

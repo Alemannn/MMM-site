@@ -109,6 +109,8 @@ function renderHeader() {
     '<nav class="site-nav" aria-label="Основная навигация"><ul id="navMenu">' + links + '</ul></nav>' +
     '<div class="nav-actions">' +
     (HOME ? '<button id="stOpenBtn" class="st-trigger" type="button" data-action="st-open" aria-label="Открыть панель повторяющихся задач" title="Повторяющиеся задачи">' + IC.tasks + '<span class="st-text">Задачи</span><span class="st-badge" id="stBadge">3</span></button>' : '') +
+    '<span id="connStatus" class="conn" data-state="online" role="status" title="Статус соединения"><i aria-hidden="true"></i><span class="conn-text">Онлайн</span></span>' +
+    '<button id="installBtn" class="icon-btn" type="button" data-action="pwa-install" aria-label="Установить приложение" title="Установить приложение" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>' +
     '<button id="themeBtn" class="icon-btn" type="button" data-action="theme-toggle" aria-label="Переключить тему"></button>' +
     '<button id="burgerBtn" class="burger" type="button" data-action="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenu">' + IC.burger + '</button>' +
     '</div><i id="scrollProgress" class="scroll-progress"></i>';
@@ -355,6 +357,7 @@ async function submitForm(e) {
   if (form.website && form.website.value) return;
   if (!form.reportValidity()) return;
   const email = $('#email'), emailErr = $('#emailError');
+  
   if (!isCorporateEmail(email.value.trim())) {
     email.classList.add('is-invalid'); email.setAttribute('aria-invalid', 'true'); emailErr.hidden = false; email.focus();
     return;
@@ -363,7 +366,22 @@ async function submitForm(e) {
   const data = Object.fromEntries(new FormData(form).entries());
   delete data.website; delete data.file;
   const f = $('#leadFile').files[0];
+  
   if (f && !$('#fileField').hidden) { data.file_name = f.name; data.file_size = f.size; }
+  
+  if (!navigator.onLine && window.MMMPWA) {
+  btn.disabled = true; btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
+  const t = await window.MMMPWA.enqueueLead(data);
+  btn.disabled = false; btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy');
+  status.textContent = 'Заявка № ' + t + ' сохранена оффлайн — отправится автоматически при появлении сети.';
+  toast('Заявка сохранена в очередь оффлайн', 'success');
+  trackGoal('form_queue', { requestType: data.requestType, tender_id: data.tender_id || undefined });
+  form.reset(); store.del(DRAFT_KEY); clearContext();
+  $('#tenderIdField').value = ''; $('#documentField').value = '';
+  $('#fileChip').hidden = true; syncFileField(); captureMarketing();
+  return;
+  }
+
   btn.disabled = true; btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
   const success = (ticket, demoMode) => {
     status.textContent = demoMode
@@ -687,4 +705,30 @@ initScroll();
 initReveal();
 if (HOME) { initProjects(); initForm(); initSmartTasks(); }
 else initFaq();
+
+/* ================= МОСТ ДЛЯ PWA И ЧАТ-АССИСТЕНТА ================= */
+window.MMMUI = { toast: toast };
+window.MMM = {
+home: HOME,
+toast: toast, trackGoal: trackGoal,
+request: { tender: requestTender, document: requestDocument, presentation: requestPresentation, investor: requestInvestor },
+openForm(fields, opts) {
+opts = opts || {};
+const f = $('#crmForm'); if (!f) return false;
+if (fields) Object.keys(fields).forEach(k => { if (f.elements[k]) f.elements[k].value = fields[k]; });
+if (opts.file) setRequestType('Тендер');
+syncFileField(); saveDraft();
+if (opts.scroll !== false) scrollToCta();
+if (opts.file) setTimeout(() => { const i = $('#leadFile'); if (i) i.focus(); }, 400);
+return true;
+},
+addTask(t) {
+const data = store.get(ST_KEY) || { tasks: ST_SEED.map(x => ({ ...x })) };
+data.tasks.push(t); store.set(ST_KEY, data);
+if (HOME) { ST.tasks = data.tasks; if (ST.state !== 'loading') ST.state = 'success'; if ($('#stContent')) stRender(); stBadge(); }
+return true;
+},
+openTasks() { if (HOME) stOpen(); else location.href = 'indexV7.html'; }
+};
+
 })();
